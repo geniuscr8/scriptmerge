@@ -1,27 +1,52 @@
 // Versioned preference schema, defaults, migrations and persistence.
 //
 // The same storage key and shape are read by the first-paint boot script in
-// index.html, so keep the top-level structure ({ appearance: {...} }) stable.
+// public/theme-init.js, so keep the top-level structure ({ appearance: {...} })
+// and the valid value sets in sync.
 
-export const PREFERENCES_VERSION = 1;
+export const PREFERENCES_VERSION = 3;
 export const STORAGE_KEY = 'sm-preferences-v1';
 export const LEGACY_THEME_KEY = 'sm-theme';
 export const LEGACY_STORE_KEY = 'scriptmerge_preferences';
 
+export const DEFAULT_ACCENT = 'gold';
+
+// Brand palette: yellow gold primary, deep blue secondary.
 export const ACCENT_PRESETS = [
-  { id: 'indigo', label: 'Indigo' },
-  { id: 'violet', label: 'Violet' },
+  { id: 'gold', label: 'Yellow gold' },
+  { id: 'deepblue', label: 'Deep blue' },
+  { id: 'bronze', label: 'Antique bronze' },
+  { id: 'royal', label: 'Royal blue' },
   { id: 'emerald', label: 'Emerald' },
-  { id: 'amber', label: 'Amber' },
   { id: 'rose', label: 'Rose' },
-  { id: 'cyan', label: 'Cyan' },
 ];
+
+const ACCENT_IDS = new Set(ACCENT_PRESETS.map((preset) => preset.id));
+const HEX_ACCENT = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+// v1 preset ids that no longer exist in the palette.
+const LEGACY_ACCENTS = {
+  indigo: 'gold',
+  violet: 'deepblue',
+  amber: 'gold',
+  cyan: 'royal',
+};
+
+const THEMES = new Set(['light', 'dark', 'system']);
+const DENSITIES = new Set(['comfortable', 'compact']);
+const RADII = new Set(['sharp', 'default', 'round']);
+const MOTIONS = new Set(['full', 'reduced', 'off']);
+const CONTRASTS = new Set(['normal', 'high']);
+const FONT_SIZES = new Set(['small', 'medium', 'large']);
+const TAB_WIDTHS = new Set([2, 4, 8]);
+const SORT_MODES = new Set(['order', 'file', 'size']);
+const WRAPPERS = new Set(['classic', 'iife', 'esm']);
 
 export const DEFAULT_PREFERENCES = {
   version: PREFERENCES_VERSION,
   appearance: {
     theme: 'system', // 'light' | 'dark' | 'system'
-    accent: 'indigo', // preset id or '#rrggbb'
+    accent: DEFAULT_ACCENT, // preset id or '#rrggbb'
     density: 'comfortable', // 'comfortable' | 'compact'
     radius: 'default', // 'sharp' | 'default' | 'round'
     fontScale: 100, // percent, 90–115
@@ -54,17 +79,51 @@ export const DEFAULT_PREFERENCES = {
     license: '',
     logo: '',
   },
-  privacy: {
-    telemetry: false,
-    retentionDays: 30,
-  },
-  ui: {
-    language: 'en',
-  },
 };
 
 const isObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+
+export function isValidAccent(value) {
+  return (
+    typeof value === 'string' &&
+    (ACCENT_IDS.has(value) || HEX_ACCENT.test(value))
+  );
+}
+
+// Map retired preset ids and reject anything that is not a preset or hex color.
+export function normalizeAccent(value) {
+  if (typeof value !== 'string') return DEFAULT_ACCENT;
+  const mapped = Object.hasOwn(LEGACY_ACCENTS, value)
+    ? LEGACY_ACCENTS[value]
+    : value;
+  return ACCENT_IDS.has(mapped) || HEX_ACCENT.test(mapped)
+    ? mapped
+    : DEFAULT_ACCENT;
+}
+
+function clampFontScale(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 100;
+  return Math.min(115, Math.max(90, Math.round(value)));
+}
+
+// Normalize the appearance section, falling back to defaults for bad values.
+export function normalizeAppearance(appearance) {
+  const source = isObject(appearance) ? appearance : {};
+  const base = DEFAULT_PREFERENCES.appearance;
+  return {
+    theme: THEMES.has(source.theme) ? source.theme : base.theme,
+    accent: normalizeAccent(source.accent),
+    density: DENSITIES.has(source.density) ? source.density : base.density,
+    radius: RADII.has(source.radius) ? source.radius : base.radius,
+    fontScale:
+      source.fontScale === undefined
+        ? base.fontScale
+        : clampFontScale(source.fontScale),
+    motion: MOTIONS.has(source.motion) ? source.motion : base.motion,
+    contrast: CONTRASTS.has(source.contrast) ? source.contrast : base.contrast,
+  };
+}
 
 // Deep-merge a stored value over the defaults, ignoring unknown keys.
 function mergeWithDefaults(defaults, stored) {
@@ -89,14 +148,18 @@ export function migratePreferences(raw, { legacyTheme } = {}) {
 
   // v0: the old flat zustand scaffold ({ theme, fontSize, ... }) or sm-theme.
   if (isObject(stored) && !('version' in stored)) {
-    const { theme, fontSize, ...rest } = stored;
+    const { theme, fontSize, appearance, editor, ...rest } = stored;
     stored = {
+      ...rest,
       appearance: {
+        ...(isObject(appearance) ? appearance : {}),
         ...(theme ? { theme } : {}),
         ...(fontSize ? { fontScale: fontSize === 'large' ? 108 : 100 } : {}),
       },
-      editor: fontSize ? { fontSize } : {},
-      ...rest,
+      editor: {
+        ...(isObject(editor) ? editor : {}),
+        ...(fontSize ? { fontSize } : {}),
+      },
     };
   }
 
@@ -113,6 +176,26 @@ export function migratePreferences(raw, { legacyTheme } = {}) {
 
   const merged = mergeWithDefaults(DEFAULT_PREFERENCES, stored);
   merged.version = PREFERENCES_VERSION;
+
+  // Normalize and validate every enum-like field so bad imported or stored
+  // values can never leave the UI or merge pipeline in an invalid state.
+  merged.appearance = normalizeAppearance(merged.appearance);
+  if (!FONT_SIZES.has(merged.editor.fontSize)) {
+    merged.editor.fontSize = DEFAULT_PREFERENCES.editor.fontSize;
+  }
+  if (!TAB_WIDTHS.has(merged.editor.tabWidth)) {
+    merged.editor.tabWidth = DEFAULT_PREFERENCES.editor.tabWidth;
+  }
+  if (!SORT_MODES.has(merged.merge.sortScripts)) {
+    merged.merge.sortScripts = DEFAULT_PREFERENCES.merge.sortScripts;
+  }
+  if (!WRAPPERS.has(merged.merge.outputWrapper)) {
+    merged.merge.outputWrapper = DEFAULT_PREFERENCES.merge.outputWrapper;
+  }
+  if (typeof merged.merge.separator !== 'string') {
+    merged.merge.separator = DEFAULT_PREFERENCES.merge.separator;
+  }
+
   return merged;
 }
 
@@ -124,8 +207,9 @@ export function loadPreferences() {
       window.localStorage.getItem(LEGACY_THEME_KEY) || undefined;
     // The old store was never mounted, but migrate it if it is there.
     const legacyStore = window.localStorage.getItem(LEGACY_STORE_KEY);
-    const stored = raw
-      ? JSON.parse(raw)
+    const parsedRaw = raw ? JSON.parse(raw) : null;
+    const stored = isObject(parsedRaw)
+      ? parsedRaw
       : legacyStore
         ? JSON.parse(legacyStore)
         : null;

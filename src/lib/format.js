@@ -18,3 +18,12 @@ export function firstLine(text) {
   const line = text.split('\n').find((l) => l.trim().length > 0) || '';
   return line.trim();
 }
+
+export function slugify(value, fallback = 'preset') {
+  const slug = String(value ?? '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || fallback;
+}

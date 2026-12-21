@@ -36,6 +36,17 @@ export default function AppearanceSection() {
   const appearance = useAppStore((s) => s.preferences.appearance);
   const update = useAppStore((s) => s.updateAppearance);
   const isCustomAccent = appearance.accent.startsWith('#');
+  // <input type="color"> requires a 6-digit hex value.
+  const customAccentValue =
+    isCustomAccent && appearance.accent.length === 4
+      ? `#${appearance.accent
+          .slice(1)
+          .split('')
+          .map((char) => char + char)
+          .join('')}`
+      : isCustomAccent
+        ? appearance.accent
+        : '#ffd23f';
 
   return (
     <div className="settings-section">
@@ -59,7 +70,7 @@ export default function AppearanceSection() {
               className={`swatch${
                 appearance.accent === preset.id ? ' is-active' : ''
               }`}
-              style={{ background: `var(--${preset.id}-600)` }}
+              data-preset={preset.id}
               aria-label={preset.label}
               aria-pressed={appearance.accent === preset.id}
               title={preset.label}
@@ -75,7 +86,7 @@ export default function AppearanceSection() {
             <input
               type="color"
               name="custom-accent"
-              value={isCustomAccent ? appearance.accent : '#4f46e5'}
+              value={customAccentValue}
               aria-label="Custom accent color"
               onChange={(event) => update({ accent: event.target.value })}
             />

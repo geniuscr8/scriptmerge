@@ -1,0 +1,7 @@
+# Default owner for everything in the repo.
+* @geniuscr8
+
+# Build, release and security-sensitive automation.
+/.github/ @geniuscr8
+/android/ @geniuscr8
+/electron/ @geniuscr8

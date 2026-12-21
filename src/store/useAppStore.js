@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import {
   DEFAULT_PREFERENCES,
   loadPreferences,
+  migratePreferences,
   savePreferences,
 } from '../lib/preferences';
 import {
@@ -29,10 +30,9 @@ export const useAppStore = create((set, get) => ({
   updateEditor: (patch) => set(patchSection('editor')(patch)),
   updateMerge: (patch) => set(patchSection('merge')(patch)),
   updateOrg: (patch) => set(patchSection('org')(patch)),
-  updatePrivacy: (patch) => set(patchSection('privacy')(patch)),
-  updateUi: (patch) => set(patchSection('ui')(patch)),
 
-  replacePreferences: (preferences) => set({ preferences }),
+  replacePreferences: (preferences) =>
+    set({ preferences: migratePreferences(preferences) }),
   resetPreferences: () => set({ preferences: structuredClone(DEFAULT_PREFERENCES) }),
 
   openSettings: () => set({ isSettingsOpen: true }),
@@ -46,10 +46,14 @@ export const useAppStore = create((set, get) => ({
   applyPreset: (id) => {
     const preset = get().presets.find((item) => item.id === id);
     if (!preset) return;
+    const normalized = migratePreferences(preset.preferences);
     set((state) => ({
       preferences: {
         ...state.preferences,
-        ...structuredClone(preset.preferences),
+        appearance: normalized.appearance,
+        editor: normalized.editor,
+        merge: normalized.merge,
+        org: normalized.org,
       },
     }));
   },

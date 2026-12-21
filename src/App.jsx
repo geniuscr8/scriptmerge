@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Code, Gear, Github, Moon, Sparkles, Sun, Trash } from 'meteor-icons';
 import Icon from './components/Icon';
 import FileUpload from './components/FileUpload';
@@ -6,23 +6,32 @@ import ScriptList from './components/ScriptList';
 import ScriptMerge from './components/ScriptMerge';
 import SettingsPanel from './components/SettingsPanel';
 import StatsCard from './components/StatsCard';
+import { createId } from './lib/id';
 import { buildBundle } from './lib/merge';
+import { createSampleWorkspace } from './lib/sample';
+import {
+  createFileEntry,
+  extractScripts,
+  joinInlineScripts,
+  readFileText,
+  withScriptCounts,
+} from './lib/scripts';
+import { validateSyntax } from './lib/validate';
 import { useAppStore } from './store/useAppStore';
 
 const REPO_URL = 'https://github.com/geniuscr8/scriptmerge';
 
-const uid = () =>
-  typeof crypto !== 'undefined' && crypto.randomUUID
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
+const initialSample = createSampleWorkspace();
 
 export default function App() {
-  const [files, setFiles] = useState([]);
-  const [scripts, setScripts] = useState([]);
+  const [files, setFiles] = useState(initialSample.files);
+  const [scripts, setScripts] = useState(initialSample.scripts);
   const [mergedScript, setMergedScript] = useState('');
   const [testResult, setTestResult] = useState(null);
   const [uploadError, setUploadError] = useState('');
   const [parseProgress, setParseProgress] = useState({ done: 0, total: 0 });
+  const uploadQueueRef = useRef(Promise.resolve());
+  const uploadSessionRef = useRef(0);
   const appearanceTheme = useAppStore((s) => s.preferences.appearance.theme);
   const mergeSettings = useAppStore((s) => s.preferences.merge);
   const org = useAppStore((s) => s.preferences.org);
@@ -46,6 +55,12 @@ export default function App() {
         : 'light'
       : appearanceTheme;
 
+  // Any merge or branding change makes a previously built bundle stale.
+  useEffect(() => {
+    setMergedScript('');
+    setTestResult(null);
+  }, [mergeSettings, org.name, org.license]);
+
   const invalidateOutput = () => {
     setMergedScript('');
     setTestResult(null);
@@ -61,63 +76,32 @@ export default function App() {
     setUploadError('');
     if (newFiles.length === 0) return;
 
+    const session = uploadSessionRef.current;
     setParseProgress((progress) =>
       progress.done >= progress.total
         ? { done: 0, total: newFiles.length }
         : { done: progress.done, total: progress.total + newFiles.length },
     );
 
-    newFiles.forEach((file) => {
-      const fileId = uid();
-      const reader = new FileReader();
-
-      reader.onload = (event) => {
-        const content = String(event.target.result ?? '');
-        let fileScripts;
-
-        if (/\.m?js$/i.test(file.name)) {
-          // Plain JS files have no script tags: treat the file as one script.
-          fileScripts = [
-            {
-              id: `${fileId}-0`,
-              fileId,
-              fileName: file.name,
-              src: '',
-              type: 'text/javascript',
-              content,
-              isExternal: false,
-            },
-          ];
-        } else {
-          const doc = new DOMParser().parseFromString(content, 'text/html');
-          fileScripts = Array.from(doc.querySelectorAll('script')).map(
-            (script, index) => ({
-              id: `${fileId}-${index}`,
-              fileId,
-              fileName: file.name,
-              src: script.getAttribute('src') || '',
-              type: script.getAttribute('type') || 'text/javascript',
-              content: script.innerHTML || '',
-              isExternal: !!script.getAttribute('src'),
-            }),
-          );
+    // Read files one at a time so script order matches upload order, and tag
+    // each batch with a session so Reset can discard in-flight reads.
+    uploadQueueRef.current = uploadQueueRef.current.then(async () => {
+      for (const file of newFiles) {
+        if (session !== uploadSessionRef.current) return;
+        try {
+          const content = await readFileText(file);
+          if (session !== uploadSessionRef.current) return;
+          const fileId = createId();
+          const fileScripts = extractScripts(content, file.name, fileId);
+          setFiles((prev) => [...prev, createFileEntry(file, fileId)]);
+          setScripts((prev) => [...prev, ...fileScripts]);
+          invalidateOutput();
+        } catch {
+          if (session !== uploadSessionRef.current) return;
+          setUploadError(`Couldn't read ${file.name}. Try uploading it again.`);
         }
-
-        setFiles((prev) => [
-          ...prev,
-          { id: fileId, name: file.name, size: file.size },
-        ]);
-        setScripts((prev) => [...prev, ...fileScripts]);
-        invalidateOutput();
         advanceProgress();
-      };
-
-      reader.onerror = () => {
-        setUploadError(`Couldn't read ${file.name}. Try uploading it again.`);
-        advanceProgress();
-      };
-
-      reader.readAsText(file);
+      }
     });
   };
 
@@ -132,12 +116,25 @@ export default function App() {
     invalidateOutput();
   };
 
-  const handleClearAll = () => {
-    setFiles([]);
-    setScripts([]);
+  const resetWorkspace = () => {
+    uploadSessionRef.current += 1;
+    uploadQueueRef.current = Promise.resolve();
     setUploadError('');
     setParseProgress({ done: 0, total: 0 });
     invalidateOutput();
+  };
+
+  const handleClearAll = () => {
+    resetWorkspace();
+    setFiles([]);
+    setScripts([]);
+  };
+
+  const handleLoadSample = () => {
+    const sample = createSampleWorkspace();
+    resetWorkspace();
+    setFiles(sample.files);
+    setScripts(sample.scripts);
   };
 
   const handleMerge = () => {
@@ -148,40 +145,16 @@ export default function App() {
   };
 
   const handleValidate = () => {
-    const code =
-      mergedScript ||
-      scripts
-        .filter((s) => !s.isExternal)
-        .map((s) => s.content)
-        .join('\n');
+    const code = mergedScript || joinInlineScripts(scripts);
 
-    if (!code.trim()) {
-      setTestResult({
-        ok: false,
-        message: 'There is nothing to validate yet.',
-      });
-      return;
-    }
-
-    try {
-      // Syntax-only check: compiles the code without executing it.
-      new Function(code);
-      setTestResult({
-        ok: true,
-        message: 'No syntax errors were detected in the merged code.',
-      });
-    } catch (error) {
-      const hint = /export|import/.test(error.message)
-        ? ' Note: import/export syntax only runs inside ES modules, not in a merged classic bundle.'
-        : '';
-      setTestResult({ ok: false, message: `${error.message}${hint}` });
-    }
+    setTestResult(
+      validateSyntax(code, {
+        module: mergeSettings.outputWrapper === 'esm',
+      }),
+    );
   };
 
-  const fileEntries = files.map((file) => ({
-    ...file,
-    scriptCount: scripts.filter((s) => s.fileId === file.id).length,
-  }));
+  const fileEntries = withScriptCounts(files, scripts);
 
   return (
     <div className="app-shell">
@@ -281,6 +254,7 @@ export default function App() {
             <ScriptList
               scripts={scripts}
               onRemoveScript={handleRemoveScript}
+              onLoadSample={handleLoadSample}
             />
             <ScriptMerge
               mergedScript={mergedScript}

@@ -2,11 +2,12 @@
 
 /* ==========================================================================
    ScriptMerge design system
+   Brand: yellow gold primary · deep blue secondary.
    Three tiers: 1) primitives, 2) semantic tokens, 3) component tokens.
 
    Appearance preferences (src/lib/theme.js) switch attributes on <html>:
      data-theme    light | dark
-     data-accent   indigo | violet | emerald | amber | rose | cyan | custom
+     data-accent   gold | deepblue | bronze | royal | emerald | rose | custom
      data-density  comfortable | compact
      data-radius   sharp | default | round
      data-motion   full | reduced | off
@@ -21,58 +22,60 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  /* Neutral ramp · light */
+  /* Neutral ramp · light (warm ivory) */
   --white: #ffffff;
-  --gray-50: #f5f6f8;
-  --gray-100: #f1f3f6;
-  --gray-150: #eceef2;
-  --gray-200: #e2e5ea;
-  --gray-300: #cdd2da;
-  --gray-500: #687182;
-  --gray-700: #3a4354;
-  --gray-900: #10141c;
+  --gray-50: #f8f6f1;
+  --gray-100: #f3f0e8;
+  --gray-150: #ebe7dd;
+  --gray-200: #ded9cd;
+  --gray-300: #c6c0b2;
+  --gray-500: #5f6b7d;
+  --gray-700: #33415c;
+  --gray-900: #0b1a33;
 
-  /* Neutral ramp · dark */
-  --night-0: #0a0c11;
-  --night-1: #0d1016;
-  --night-2: #11141b;
-  --night-3: #171b24;
-  --night-4: #232936;
-  --night-5: #323a4b;
-  --night-6: #8b94a5;
-  --night-7: #c3cad6;
-  --night-8: #eef1f6;
+  /* Neutral ramp · dark (deep navy) */
+  --night-0: #071426;
+  --night-1: #0a1a30;
+  --night-2: #0d2038;
+  --night-3: #122a47;
+  --night-4: #1b3a5e;
+  --night-5: #2a4f78;
+  --night-6: #8299b8;
+  --night-7: #c0cfe2;
+  --night-8: #eef3fa;
 
   /* Accent ramps (300/400 for dark, 600/700 for light) */
-  --indigo-300: #a5b4fc;
-  --indigo-400: #818cf8;
-  --indigo-600: #4f46e5;
-  --indigo-700: #4338ca;
+  /* Primary · yellow gold */
+  --gold-300: #ffe38a;
+  --gold-400: #ffd23f;
+  --gold-600: #8f6800;
+  --gold-700: #6e5000;
 
-  --violet-300: #c4b5fd;
-  --violet-400: #a78bfa;
-  --violet-600: #7c3aed;
-  --violet-700: #6d28d9;
+  /* Secondary · deep blue */
+  --deepblue-300: #93b6e0;
+  --deepblue-400: #6b96cf;
+  --deepblue-600: #1b4a86;
+  --deepblue-700: #123a6b;
+
+  --bronze-300: #d8b98d;
+  --bronze-400: #c19d6c;
+  --bronze-600: #7a5a2e;
+  --bronze-700: #5f451f;
+
+  --royal-300: #9db1e8;
+  --royal-400: #7c93da;
+  --royal-600: #2a4699;
+  --royal-700: #1f3478;
 
   --emerald-300: #6ee7b7;
   --emerald-400: #34d399;
   --emerald-600: #047857;
   --emerald-700: #065f46;
 
-  --amber-300: #fcd34d;
-  --amber-400: #fbbf24;
-  --amber-600: #d97706;
-  --amber-700: #b45309;
-
   --rose-300: #fda4af;
   --rose-400: #fb7185;
   --rose-600: #e11d48;
   --rose-700: #be123c;
-
-  --cyan-300: #67e8f9;
-  --cyan-400: #22d3ee;
-  --cyan-600: #0e7490;
-  --cyan-700: #155e75;
 
   /* Status */
   --green-600: #067647;
@@ -97,12 +100,19 @@
   --ink-2: var(--gray-700);
   --muted: var(--gray-500);
 
-  /* Accent (default preset) */
-  --accent: var(--indigo-600);
-  --accent-strong: var(--indigo-700);
+  /* Accent (default preset: yellow gold) */
+  --accent: var(--gold-600);
+  --accent-strong: var(--gold-700);
   --accent-ink: var(--white);
   --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 28%, transparent);
+
+  /* Secondary (deep blue) */
+  --secondary: var(--deepblue-600);
+  --secondary-strong: var(--deepblue-700);
+  --secondary-ink: var(--white);
+  --secondary-soft: color-mix(in srgb, var(--secondary) 10%, transparent);
+  --secondary-border: color-mix(in srgb, var(--secondary) 26%, transparent);
 
   /* Meaning colors */
   --success: var(--green-600);
@@ -118,10 +128,10 @@
   --warning-border: color-mix(in srgb, var(--warning) 25%, transparent);
 
   /* Depth & motion */
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04),
-    0 1px 3px rgba(16, 24, 40, 0.05);
-  --shadow-pop: 0 4px 12px -2px rgba(16, 24, 40, 0.1);
-  --shadow-mark: 0 4px 10px -2px rgba(79, 70, 229, 0.35);
+  --shadow-card: 0 1px 2px rgba(11, 26, 51, 0.04),
+    0 1px 3px rgba(11, 26, 51, 0.05);
+  --shadow-pop: 0 4px 12px -2px rgba(11, 26, 51, 0.1);
+  --shadow-mark: 0 4px 10px -2px color-mix(in srgb, var(--accent) 35%, transparent);
   --ease: cubic-bezier(0.22, 0.68, 0.32, 1);
 
   color-scheme: light;
@@ -138,11 +148,17 @@ html[data-theme="dark"] {
   --ink-2: var(--night-7);
   --muted: var(--night-6);
 
-  --accent: var(--indigo-400);
-  --accent-strong: var(--indigo-300);
+  --accent: var(--gold-400);
+  --accent-strong: var(--gold-300);
   --accent-ink: var(--night-0);
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 32%, transparent);
+
+  --secondary: var(--deepblue-300);
+  --secondary-strong: var(--deepblue-400);
+  --secondary-ink: var(--night-0);
+  --secondary-soft: color-mix(in srgb, var(--secondary) 14%, transparent);
+  --secondary-border: color-mix(in srgb, var(--secondary) 32%, transparent);
 
   --success: var(--green-400);
   --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
@@ -158,37 +174,47 @@ html[data-theme="dark"] {
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-pop: 0 6px 18px -4px rgba(0, 0, 0, 0.45);
-  --shadow-mark: 0 4px 12px -2px rgba(129, 140, 248, 0.25);
+  --shadow-mark: 0 4px 12px -2px color-mix(in srgb, var(--accent) 30%, transparent);
 
   color-scheme: dark;
 }
 
-/* Accent presets · light first, dark overrides after */
-html[data-accent="violet"] {
-  --accent: var(--violet-600);
-  --accent-strong: var(--violet-700);
+/* Accent presets · light first, dark overrides after.
+   Gold is the default (defined on :root), so it only needs a dark override. */
+html[data-accent="deepblue"] {
+  --accent: var(--deepblue-600);
+  --accent-strong: var(--deepblue-700);
+}
+html[data-accent="bronze"] {
+  --accent: var(--bronze-600);
+  --accent-strong: var(--bronze-700);
+}
+html[data-accent="royal"] {
+  --accent: var(--royal-600);
+  --accent-strong: var(--royal-700);
 }
 html[data-accent="emerald"] {
   --accent: var(--emerald-600);
   --accent-strong: var(--emerald-700);
 }
-html[data-accent="amber"] {
-  --accent: var(--amber-600);
-  --accent-strong: var(--amber-700);
-  --accent-ink: #201304;
-}
 html[data-accent="rose"] {
   --accent: var(--rose-600);
   --accent-strong: var(--rose-700);
 }
-html[data-accent="cyan"] {
-  --accent: var(--cyan-600);
-  --accent-strong: var(--cyan-700);
-}
 
-html[data-theme="dark"][data-accent="violet"] {
-  --accent: var(--violet-400);
-  --accent-strong: var(--violet-300);
+html[data-theme="dark"][data-accent="deepblue"] {
+  --accent: var(--deepblue-300);
+  --accent-strong: var(--deepblue-400);
+  --accent-ink: var(--night-0);
+}
+html[data-theme="dark"][data-accent="bronze"] {
+  --accent: var(--bronze-400);
+  --accent-strong: var(--bronze-300);
+  --accent-ink: var(--night-0);
+}
+html[data-theme="dark"][data-accent="royal"] {
+  --accent: var(--royal-400);
+  --accent-strong: var(--royal-300);
   --accent-ink: var(--night-0);
 }
 html[data-theme="dark"][data-accent="emerald"] {
@@ -196,19 +222,9 @@ html[data-theme="dark"][data-accent="emerald"] {
   --accent-strong: var(--emerald-300);
   --accent-ink: var(--night-0);
 }
-html[data-theme="dark"][data-accent="amber"] {
-  --accent: var(--amber-400);
-  --accent-strong: var(--amber-300);
-  --accent-ink: var(--night-0);
-}
 html[data-theme="dark"][data-accent="rose"] {
   --accent: var(--rose-400);
   --accent-strong: var(--rose-300);
-  --accent-ink: var(--night-0);
-}
-html[data-theme="dark"][data-accent="cyan"] {
-  --accent: var(--cyan-400);
-  --accent-strong: var(--cyan-300);
   --accent-ink: var(--night-0);
 }
 
@@ -383,7 +399,7 @@ a {
   display: grid;
   place-items: center;
   color: var(--accent-ink);
-  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   box-shadow: var(--shadow-mark);
 }
 
@@ -997,6 +1013,10 @@ a {
   padding: 18px;
 }
 
+.empty-action {
+  margin-top: 10px;
+}
+
 /* ---------- Alerts ---------- */
 
 .alert {
@@ -1584,15 +1604,15 @@ html[data-theme='dark'] .stat-card {
   pointer-events: none;
   background:
     radial-gradient(620px 420px at 8% -6%, var(--accent-soft), transparent 70%),
-    radial-gradient(720px 520px at 96% 4%, rgba(139, 92, 246, 0.12), transparent 72%),
-    radial-gradient(640px 520px at 50% 108%, rgba(16, 185, 129, 0.08), transparent 72%);
+    radial-gradient(720px 520px at 96% 4%, var(--secondary-soft), transparent 72%),
+    radial-gradient(640px 520px at 50% 108%, var(--accent-soft), transparent 72%);
 }
 
 html[data-theme='dark'] .app-shell::before {
   background:
-    radial-gradient(720px 520px at 6% -10%, rgba(129, 140, 248, 0.18), transparent 70%),
-    radial-gradient(820px 620px at 100% 0%, rgba(139, 92, 246, 0.14), transparent 72%),
-    radial-gradient(720px 620px at 50% 112%, rgba(16, 185, 129, 0.1), transparent 72%);
+    radial-gradient(720px 520px at 6% -10%, var(--accent-soft), transparent 70%),
+    radial-gradient(820px 620px at 100% 0%, var(--secondary-soft), transparent 72%),
+    radial-gradient(720px 620px at 50% 112%, var(--accent-soft), transparent 72%);
 }
 
 body {
@@ -1726,7 +1746,7 @@ details[open] .script-body {
   height: 100%;
   overflow: hidden;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
   transition: width 0.35s var(--ease);
 }
 
@@ -2087,6 +2107,44 @@ details[open] .script-body {
   cursor: pointer;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
   transition: transform 0.14s var(--ease);
+}
+
+/* Swatches preview the accent as it appears in the active theme. */
+.swatch[data-preset='gold'] {
+  background: var(--gold-600);
+}
+.swatch[data-preset='deepblue'] {
+  background: var(--deepblue-600);
+}
+.swatch[data-preset='bronze'] {
+  background: var(--bronze-600);
+}
+.swatch[data-preset='royal'] {
+  background: var(--royal-600);
+}
+.swatch[data-preset='emerald'] {
+  background: var(--emerald-600);
+}
+.swatch[data-preset='rose'] {
+  background: var(--rose-600);
+}
+html[data-theme='dark'] .swatch[data-preset='gold'] {
+  background: var(--gold-400);
+}
+html[data-theme='dark'] .swatch[data-preset='deepblue'] {
+  background: var(--deepblue-300);
+}
+html[data-theme='dark'] .swatch[data-preset='bronze'] {
+  background: var(--bronze-400);
+}
+html[data-theme='dark'] .swatch[data-preset='royal'] {
+  background: var(--royal-400);
+}
+html[data-theme='dark'] .swatch[data-preset='emerald'] {
+  background: var(--emerald-400);
+}
+html[data-theme='dark'] .swatch[data-preset='rose'] {
+  background: var(--rose-400);
 }
 
 .swatch:hover {

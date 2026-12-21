@@ -2,6 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { ChevronRight, Terminal, Xmark } from 'meteor-icons';
 import Icon from './Icon';
 import { byteLength, firstLine, formatBytes } from '../lib/format';
+import {
+  countScripts,
+  filterScripts,
+  scriptSource,
+} from '../lib/scripts';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -9,20 +14,17 @@ const FILTERS = [
   { id: 'external', label: 'External' },
 ];
 
-export default function ScriptList({ scripts, onRemoveScript }) {
+export default function ScriptList({ scripts, onRemoveScript, onLoadSample }) {
   const [filter, setFilter] = useState('all');
 
-  const counts = useMemo(
-    () => ({
-      all: scripts.length,
-      inline: scripts.filter((s) => !s.isExternal).length,
-      external: scripts.filter((s) => s.isExternal).length,
-    }),
-    [scripts],
-  );
+  const counts = useMemo(() => {
+    const { total, inline, external } = countScripts(scripts);
+    return { all: total, inline, external };
+  }, [scripts]);
 
-  const visible = scripts.filter((s) =>
-    filter === 'all' ? true : filter === 'inline' ? !s.isExternal : s.isExternal,
+  const visible = useMemo(
+    () => filterScripts(scripts, filter),
+    [scripts, filter],
   );
 
   return (
@@ -60,6 +62,15 @@ export default function ScriptList({ scripts, onRemoveScript }) {
             Upload an HTML file and every inline and external script tag will
             show up here for review.
           </p>
+          {onLoadSample && (
+            <button
+              type="button"
+              className="btn btn-secondary empty-action"
+              onClick={onLoadSample}
+            >
+              Load sample scripts
+            </button>
+          )}
         </div>
       ) : visible.length === 0 ? (
         <div className="empty is-compact">
@@ -88,9 +99,7 @@ export default function ScriptList({ scripts, onRemoveScript }) {
                       : firstLine(script.content) || '// empty'}
                   </span>
                   <span className="script-size">
-                    {formatBytes(
-                      byteLength(script.isExternal ? script.src : script.content),
-                    )}
+                    {formatBytes(byteLength(scriptSource(script)))}
                   </span>
                 </summary>
                 <pre className="script-body">

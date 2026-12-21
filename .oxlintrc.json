@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "no-underscore-dangle": ["error", { "allow": ["_resolveFilename"] }]
+  },
+  "ignorePatterns": ["dist/**", "android/**", "release/**", "coverage/**"]
+}

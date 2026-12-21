@@ -1,10 +1,13 @@
 // Appearance engine: maps preferences to <html> data attributes and CSS vars.
 // CSS owns the palette for named accents; custom hex accents are derived here.
 
+import { normalizeAppearance } from './preferences';
+
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const INK_ON_LIGHT = '#0b0d12';
+const INK_ON_LIGHT = '#0b1a33';
 const INK_ON_DARK = '#ffffff';
-const CANVAS = { light: '#f5f6f8', dark: '#0a0c11' };
+const CANVAS = { light: '#f8f6f1', dark: '#071426' };
+const HEX_ACCENT = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 export function resolveTheme(theme) {
   if (theme === 'light' || theme === 'dark') return theme;
@@ -61,11 +64,11 @@ let systemListenerBound = false;
 
 export function applyAppearance(preferences) {
   if (typeof document === 'undefined') return;
-  currentPreferences = preferences;
+  const appearance = normalizeAppearance(preferences?.appearance);
+  currentPreferences = { ...preferences, appearance };
   const root = document.documentElement;
-  const appearance = preferences.appearance;
   const theme = resolveTheme(appearance.theme);
-  const isCustomAccent = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(appearance.accent);
+  const isCustomAccent = HEX_ACCENT.test(appearance.accent);
 
   root.dataset.theme = theme;
   root.dataset.accent = isCustomAccent ? 'custom' : appearance.accent;

@@ -1,20 +1,16 @@
 // Named presets ("profiles") bundle appearance, editor, merge and org settings.
 // They can be exported/imported as JSON so an organization can share them.
 import { migratePreferences } from './preferences';
+import { createId } from './id';
 
 export const PRESETS_KEY = 'sm-presets-v1';
 export const PRESET_SCHEMA = 'scriptmerge.preset';
 
-// Sections a preset is allowed to carry. Privacy and ui stay user-local.
+// Sections a preset is allowed to carry.
 export const PRESET_SECTIONS = ['appearance', 'editor', 'merge', 'org'];
 
 const isObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
-
-const uid = () =>
-  typeof crypto !== 'undefined' && crypto.randomUUID
-    ? crypto.randomUUID()
-    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
 
 export function pickPresetSections(preferences) {
   const picked = {};
@@ -26,9 +22,27 @@ export function pickPresetSections(preferences) {
   return picked;
 }
 
+// Normalize a stored or imported preset: drop malformed entries, migrate
+// retired accent ids and validate every section against the current schema.
+function normalizePreset(value) {
+  if (!isObject(value)) return null;
+  if (typeof value.id !== 'string' || !value.id) return null;
+  if (typeof value.name !== 'string' || !value.name.trim()) return null;
+  if (!isObject(value.preferences)) return null;
+  const preset = {
+    id: value.id,
+    name: value.name.trim(),
+    preferences: pickPresetSections(migratePreferences(value.preferences)),
+  };
+  if (typeof value.createdAt === 'string' && value.createdAt) {
+    preset.createdAt = value.createdAt;
+  }
+  return preset;
+}
+
 export function createPreset(name, preferences) {
   return {
-    id: uid(),
+    id: createId(),
     name: name.trim() || 'Untitled preset',
     createdAt: new Date().toISOString(),
     preferences: pickPresetSections(preferences),
@@ -40,7 +54,8 @@ export function loadPresets() {
   try {
     const raw = window.localStorage.getItem(PRESETS_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(normalizePreset).filter(Boolean);
   } catch {
     return [];
   }

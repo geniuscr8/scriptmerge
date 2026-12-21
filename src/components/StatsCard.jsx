@@ -2,15 +2,16 @@ import React from 'react';
 import { Box, Code, ExternalLink, File, FileCode } from 'meteor-icons';
 import Icon from './Icon';
 import { byteLength, formatBytes } from '../lib/format';
+import { countScripts } from '../lib/scripts';
 
 export default function StatsCard({ files, scripts, mergedScript }) {
-  const inline = scripts.filter((s) => !s.isExternal).length;
+  const counts = countScripts(scripts);
 
   const items = [
     { label: 'Files', value: files.length, icon: File },
-    { label: 'Scripts', value: scripts.length, icon: Code },
-    { label: 'Inline', value: inline, icon: FileCode },
-    { label: 'External', value: scripts.length - inline, icon: ExternalLink },
+    { label: 'Scripts', value: counts.total, icon: Code },
+    { label: 'Inline', value: counts.inline, icon: FileCode },
+    { label: 'External', value: counts.external, icon: ExternalLink },
     { label: 'Bundle', value: formatBytes(byteLength(mergedScript)), icon: Box },
   ];
 

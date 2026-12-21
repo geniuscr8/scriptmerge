@@ -4,6 +4,11 @@ import Icon from '../Icon';
 import { useAppStore } from '../../store/useAppStore';
 import { createPreset, parsePresetFile, presetToFile } from '../../lib/presets';
 import { downloadText } from '../../lib/download';
+import { slugify } from '../../lib/format';
+
+function handleExport(preset) {
+  downloadText(presetToFile(preset), `${slugify(preset.name)}.preset.json`);
+}
 
 export default function PresetsBlock() {
   const presets = useAppStore((s) => s.presets);
@@ -26,12 +31,6 @@ export default function PresetsBlock() {
     savePreset(trimmed);
     setName('');
     setError('');
-  };
-
-  const handleExport = (preset) => {
-    const slug =
-      preset.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'preset';
-    downloadText(presetToFile(preset), `${slug}.preset.json`);
   };
 
   const handleImport = async (event) => {

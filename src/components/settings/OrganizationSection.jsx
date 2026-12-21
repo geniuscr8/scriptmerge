@@ -4,6 +4,7 @@ import { Field, TextField } from '../ui/SettingsControls';
 
 const MAX_LOGO_BYTES = 256 * 1024;
 const LOGO_TYPES = 'image/png,image/svg+xml,image/jpeg,image/webp';
+const ALLOWED_LOGO_TYPES = new Set(LOGO_TYPES.split(','));
 
 export default function OrganizationSection() {
   const org = useAppStore((s) => s.preferences.org);
@@ -15,24 +16,32 @@ export default function OrganizationSection() {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
+    const hasAllowedType =
+      ALLOWED_LOGO_TYPES.has(file.type) ||
+      (!file.type && /\.(png|svg|jpe?g|webp)$/i.test(file.name));
+    if (!hasAllowedType) {
+      setError('Logo must be a PNG, SVG, JPEG or WebP image.');
+      return;
+    }
     if (file.size > MAX_LOGO_BYTES) {
       setError('Logo must be 256 KB or smaller.');
       return;
     }
     const reader = new FileReader();
-    reader.onload = (loadEvent) => {
-      update({ logo: String(loadEvent.target.result ?? '') });
+    reader.addEventListener('load', () => {
+      update({ logo: String(reader.result ?? '') });
       setError('');
-    };
-    reader.onerror = () => setError("Couldn't read that image.");
+    });
+    reader.addEventListener('error', () => setError("Couldn't read that image."));
     reader.readAsDataURL(file);
   };
 
   return (
     <div className="settings-section">
       <p className="settings-copy">
-        Organization details are stored on this device only. They brand your
-        exports and merged bundles.
+        Organization details are stored on this device only. The name appears
+        in the footer and bundle header, and the license is added to every
+        merged bundle.
       </p>
 
       <TextField
