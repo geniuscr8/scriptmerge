@@ -24,7 +24,7 @@ describe('pickPresetSections', () => {
   it('deep-clones so later mutations do not leak back', () => {
     const picked = pickPresetSections(DEFAULT_PREFERENCES);
     picked.appearance.theme = 'dark';
-    expect(DEFAULT_PREFERENCES.appearance.theme).toBe('system');
+    expect(DEFAULT_PREFERENCES.appearance.theme).toBe('dark');
   });
 
   it('skips missing or non-object sections', () => {

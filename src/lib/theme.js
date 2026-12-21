@@ -4,9 +4,9 @@
 import { normalizeAppearance } from './preferences';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const INK_ON_LIGHT = '#0b1a33';
+const INK_ON_LIGHT = '#0e1116';
 const INK_ON_DARK = '#ffffff';
-const CANVAS = { light: '#f8f6f1', dark: '#071426' };
+const CANVAS = { light: '#f6f7f9', dark: '#07080a' };
 const HEX_ACCENT = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 export function resolveTheme(theme) {

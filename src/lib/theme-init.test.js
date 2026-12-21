@@ -52,7 +52,7 @@ describe('theme-init first paint script', () => {
       contrast: 'normal',
     });
     expect(props.get('--font-scale')).toBe('1');
-    expect(meta.content).toBe('#071426');
+    expect(meta.content).toBe('#07080a');
   });
 
   it('derives all custom accent variables for the first paint', () => {
@@ -69,7 +69,7 @@ describe('theme-init first paint script', () => {
     expect(props.get('--accent-strong')).toContain('85%, black');
     expect(props.get('--accent-soft')).toContain('10%');
     expect(props.get('--accent-border')).toContain('28%');
-    expect(meta.content).toBe('#f8f6f1');
+    expect(meta.content).toBe('#f6f7f9');
   });
 
   it('uses dark-mode mixes and dark ink for light custom accents', () => {
@@ -85,8 +85,8 @@ describe('theme-init first paint script', () => {
     expect(root.dataset.accent).toBe('custom');
     expect(props.get('--accent-strong')).toContain('70%, white');
     expect(props.get('--accent-soft')).toContain('14%');
-    expect(props.get('--accent-ink')).toBe('#0b1a33');
-    expect(meta.content).toBe('#071426');
+    expect(props.get('--accent-ink')).toBe('#0e1116');
+    expect(meta.content).toBe('#07080a');
   });
 
   it('migrates the legacy flat store and applies its theme and font size', () => {
@@ -133,7 +133,7 @@ describe('theme-init first paint script', () => {
       },
     });
     expect(root.dataset).toMatchObject({
-      theme: 'light',
+      theme: 'dark',
       accent: 'gold',
       density: 'comfortable',
       radius: 'default',
@@ -147,7 +147,7 @@ describe('theme-init first paint script', () => {
     const { root, props } = runBoot({
       stored: { 'sm-preferences-v1': '{not json' },
     });
-    expect(root.dataset.theme).toBe('light');
+    expect(root.dataset.theme).toBe('dark');
     expect(root.dataset.accent).toBe('gold');
     expect(props.get('--font-scale')).toBe('1');
   });

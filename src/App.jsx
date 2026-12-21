@@ -292,10 +292,12 @@ export default function App() {
               </>
             )}
             <span className="footer-credit">
-              Crafted by
+              <span className="credit-prefix">Crafted by</span>
               <span className="credit-badge" title="Credits">
-                <Icon glyph={Sparkles} />
-                codegod
+                <span className="credit-badge-icon" aria-hidden="true">
+                  <Icon glyph={Sparkles} />
+                </span>
+                <span className="credit-badge-name">codegod</span>
               </span>
             </span>
           </div>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand: yellow gold primary · deep blue secondary -->
+    <!-- Brand: yellow gold primary · electric deep blue secondary · charcoal deep black -->
     <color name="colorPrimary">#8F6800</color>
-    <color name="colorPrimaryDark">#071426</color>
+    <color name="colorPrimaryDark">#07080A</color>
     <color name="colorAccent">#FFD23F</color>
-    <color name="ic_launcher_background">#071426</color>
+    <color name="ic_launcher_background">#07080A</color>
 </resources>

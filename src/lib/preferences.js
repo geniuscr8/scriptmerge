@@ -45,7 +45,7 @@ const WRAPPERS = new Set(['classic', 'iife', 'esm']);
 export const DEFAULT_PREFERENCES = {
   version: PREFERENCES_VERSION,
   appearance: {
-    theme: 'system', // 'light' | 'dark' | 'system'
+    theme: 'dark', // 'light' | 'dark' | 'system' — charcoal deep black default
     accent: DEFAULT_ACCENT, // preset id or '#rrggbb'
     density: 'comfortable', // 'comfortable' | 'compact'
     radius: 'default', // 'sharp' | 'default' | 'round'

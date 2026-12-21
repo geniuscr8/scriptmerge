@@ -3,7 +3,7 @@
 // and the storage keys in sync. Loaded as a classic script from <head>.
 (function () {
   var DEFAULTS = {
-    theme: 'system',
+    theme: 'dark',
     accent: 'gold',
     density: 'comfortable',
     radius: 'default',
@@ -141,7 +141,7 @@
 
   if (HEX_ACCENT.test(accent)) {
     root.dataset.accent = 'custom';
-    var ink = relativeLuminance(accent) > 0.5 ? '#0b1a33' : '#ffffff';
+    var ink = relativeLuminance(accent) > 0.5 ? '#0e1116' : '#ffffff';
     var softMix = dark ? 14 : 10;
     var borderMix = dark ? 32 : 28;
     var strong = dark
@@ -163,5 +163,5 @@
   }
 
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#071426' : '#f8f6f1');
+  if (meta) meta.setAttribute('content', dark ? '#07080a' : '#f6f7f9');
 })();

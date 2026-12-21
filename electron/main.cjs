@@ -99,7 +99,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 600,
     autoHideMenuBar: true,
-    backgroundColor: '#071426',
+    backgroundColor: '#07080a',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

@@ -23,14 +23,19 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Brand palette: bright yellow gold primary with deep blue secondary. The
-  default accent is now `gold`, surfaces use warm ivory (light) and deep navy
-  (dark), and the accent picker offers yellow gold, deep blue, bronze, royal
-  blue, emerald and rose.
+- Futuristic modern theme with charcoal deep black dark surfaces (now the
+  default theme), cool platinum light mode, bright yellow gold primary and an
+  electric deep blue secondary. Glass panels, ambient gold/blue auroras, a
+  subtle technical grid, glowing accents and gradient primary buttons give the
+  workbench a modern high-tech feel. The accent picker still offers yellow
+  gold, deep blue, bronze, royal blue, emerald and rose.
   Saved v1 presets are migrated automatically (`indigo`/`amber` → `gold`,
   `violet` → `deepblue`, `cyan` → `royal`).
-- Android launcher icons, adaptive foreground and splash screens now use the
-  ScriptMerge artwork on deep navy.
+- Android adaptive launcher background, Electron window and Capacitor shell
+  backgrounds now match the charcoal deep black `#07080a` canvas.
+- Redesigned the footer credit badge with a gradient ring, gold icon medallion,
+  gradient wordmark and hover sheen.
+- Rewrote the README with app screenshots and a full GUI walkthrough.
 
 ### Fixed
 

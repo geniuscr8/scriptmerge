@@ -2,7 +2,8 @@
 
 /* ==========================================================================
    ScriptMerge design system
-   Brand: yellow gold primary · deep blue secondary.
+   Brand: yellow gold primary · electric deep blue secondary.
+   Aesthetic: futuristic modern glass on charcoal deep black.
    Three tiers: 1) primitives, 2) semantic tokens, 3) component tokens.
 
    Appearance preferences (src/lib/theme.js) switch attributes on <html>:
@@ -22,27 +23,27 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
 
-  /* Neutral ramp · light (warm ivory) */
+  /* Neutral ramp · light (cool platinum) */
   --white: #ffffff;
-  --gray-50: #f8f6f1;
-  --gray-100: #f3f0e8;
-  --gray-150: #ebe7dd;
-  --gray-200: #ded9cd;
-  --gray-300: #c6c0b2;
-  --gray-500: #5f6b7d;
-  --gray-700: #33415c;
-  --gray-900: #0b1a33;
+  --gray-50: #f6f7f9;
+  --gray-100: #eef0f4;
+  --gray-150: #e4e8ee;
+  --gray-200: #d8dde6;
+  --gray-300: #b8c1cf;
+  --gray-500: #596273;
+  --gray-700: #2e3644;
+  --gray-900: #0e1116;
 
-  /* Neutral ramp · dark (deep navy) */
-  --night-0: #071426;
-  --night-1: #0a1a30;
-  --night-2: #0d2038;
-  --night-3: #122a47;
-  --night-4: #1b3a5e;
-  --night-5: #2a4f78;
-  --night-6: #8299b8;
-  --night-7: #c0cfe2;
-  --night-8: #eef3fa;
+  /* Neutral ramp · dark (charcoal deep black) */
+  --night-0: #07080a;
+  --night-1: #0b0d10;
+  --night-2: #111318;
+  --night-3: #181b22;
+  --night-4: #262a34;
+  --night-5: #3a4150;
+  --night-6: #8b93a3;
+  --night-7: #c5cbd7;
+  --night-8: #f2f4f8;
 
   /* Accent ramps (300/400 for dark, 600/700 for light) */
   /* Primary · yellow gold */
@@ -51,11 +52,11 @@
   --gold-600: #8f6800;
   --gold-700: #6e5000;
 
-  /* Secondary · deep blue */
-  --deepblue-300: #93b6e0;
-  --deepblue-400: #6b96cf;
-  --deepblue-600: #1b4a86;
-  --deepblue-700: #123a6b;
+  /* Secondary · deep blue (electric) */
+  --deepblue-300: #9cc4ff;
+  --deepblue-400: #6ea8ff;
+  --deepblue-600: #1b4d9e;
+  --deepblue-700: #123a7a;
 
   --bronze-300: #d8b98d;
   --bronze-400: #c19d6c;
@@ -128,10 +129,12 @@
   --warning-border: color-mix(in srgb, var(--warning) 25%, transparent);
 
   /* Depth & motion */
-  --shadow-card: 0 1px 2px rgba(11, 26, 51, 0.04),
-    0 1px 3px rgba(11, 26, 51, 0.05);
-  --shadow-pop: 0 4px 12px -2px rgba(11, 26, 51, 0.1);
-  --shadow-mark: 0 4px 10px -2px color-mix(in srgb, var(--accent) 35%, transparent);
+  --shadow-card: 0 1px 2px rgba(14, 17, 22, 0.05),
+    0 10px 28px -16px rgba(14, 17, 22, 0.18);
+  --shadow-pop: 0 18px 40px -14px rgba(14, 17, 22, 0.24);
+  --shadow-mark: 0 4px 14px -2px color-mix(in srgb, var(--accent) 45%, transparent);
+  --glow-accent: color-mix(in srgb, var(--accent) 32%, transparent);
+  --glow-secondary: color-mix(in srgb, var(--secondary) 28%, transparent);
   --ease: cubic-bezier(0.22, 0.68, 0.32, 1);
 
   color-scheme: light;
@@ -172,9 +175,9 @@ html[data-theme="dark"] {
   --warning-soft: color-mix(in srgb, var(--warning) 12%, transparent);
   --warning-border: color-mix(in srgb, var(--warning) 30%, transparent);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-pop: 0 6px 18px -4px rgba(0, 0, 0, 0.45);
-  --shadow-mark: 0 4px 12px -2px color-mix(in srgb, var(--accent) 30%, transparent);
+  --shadow-card: 0 12px 32px -20px rgba(0, 0, 0, 0.85);
+  --shadow-pop: 0 24px 60px -18px rgba(0, 0, 0, 0.9);
+  --shadow-mark: 0 4px 18px -2px color-mix(in srgb, var(--accent) 45%, transparent);
 
   color-scheme: dark;
 }
@@ -351,6 +354,7 @@ a {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 /* ---------- App shell ---------- */
@@ -400,7 +404,9 @@ a {
   place-items: center;
   color: var(--accent-ink);
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: var(--shadow-mark);
+  box-shadow: var(--shadow-mark),
+    0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .brand-mark svg {
@@ -464,6 +470,10 @@ a {
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 8px;
+}
+
+html[data-theme='dark'] .eyebrow {
+  text-shadow: 0 0 20px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .intro h1 {
@@ -586,13 +596,14 @@ a {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: var(--accent-ink);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent),
+    var(--shadow-card);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--accent-strong);
+  background: linear-gradient(135deg, var(--accent-strong), var(--accent));
 }
 
 .btn-secondary {
@@ -707,7 +718,9 @@ a {
   padding: 28px 20px;
   text-align: center;
   cursor: pointer;
-  background: var(--surface-alt);
+  background:
+    radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 64%),
+    var(--surface-alt);
   border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-md);
   transition: border-color 0.18s var(--ease), background 0.18s var(--ease),
@@ -731,10 +744,14 @@ a {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent-soft) 70%, var(--surface)),
+    var(--surface)
+  );
+  border: 1px solid var(--accent-border);
   color: var(--accent);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), 0 0 20px -8px var(--accent);
 }
 
 .dropzone-icon svg {
@@ -1100,7 +1117,7 @@ a {
   flex: none;
   border-radius: 50%;
   background: var(--success);
-  box-shadow: 0 0 0 3px var(--success-soft);
+  box-shadow: 0 0 0 3px var(--success-soft), 0 0 12px var(--success);
 }
 
 .code-size {
@@ -1161,7 +1178,7 @@ a {
   padding: 14px 16px;
   border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   backdrop-filter: blur(16px) saturate(150%);
   box-shadow: var(--shadow-card);
@@ -1171,7 +1188,27 @@ a {
 }
 
 html[data-theme='dark'] .stat-card {
-  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Futuristic accent hairline across the top of each stat */
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 75%, transparent),
+    color-mix(in srgb, var(--secondary) 55%, transparent),
+    transparent
+  );
+  opacity: 0.65;
 }
 
 /* Sheen sweep on hover */
@@ -1192,8 +1229,8 @@ html[data-theme='dark'] .stat-card {
 
 .stat-card:hover {
   transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-pop);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-pop), 0 0 24px -10px var(--glow-accent);
 }
 
 .stat-card:hover::after {
@@ -1590,7 +1627,7 @@ html[data-theme='dark'] .stat-card {
    Glassmorphism, ambient depth & micro-interactions
    ========================================================================== */
 
-/* Ambient color field for the glass surfaces to blur */
+/* Ambient aurora field for the glass surfaces to blur */
 .app-shell {
   position: relative;
   isolation: isolate;
@@ -1603,16 +1640,69 @@ html[data-theme='dark'] .stat-card {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(620px 420px at 8% -6%, var(--accent-soft), transparent 70%),
-    radial-gradient(720px 520px at 96% 4%, var(--secondary-soft), transparent 72%),
-    radial-gradient(640px 520px at 50% 108%, var(--accent-soft), transparent 72%);
+    radial-gradient(
+      680px 420px at 8% -8%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      760px 520px at 96% 2%,
+      color-mix(in srgb, var(--secondary) 13%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      720px 560px at 50% 108%,
+      color-mix(in srgb, var(--secondary) 9%, transparent),
+      transparent 72%
+    );
 }
 
 html[data-theme='dark'] .app-shell::before {
   background:
-    radial-gradient(720px 520px at 6% -10%, var(--accent-soft), transparent 70%),
-    radial-gradient(820px 620px at 100% 0%, var(--secondary-soft), transparent 72%),
-    radial-gradient(720px 620px at 50% 112%, var(--accent-soft), transparent 72%);
+    radial-gradient(
+      760px 500px at 6% -10%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      900px 620px at 100% 0%,
+      color-mix(in srgb, var(--secondary) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      820px 620px at 50% 112%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 72%
+    );
+}
+
+/* Technical grid fading into the background for depth */
+.app-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(14, 17, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 17, 22, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
+    #000 18%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
+    #000 18%,
+    transparent 78%
+  );
+}
+
+html[data-theme='dark'] .app-shell::after {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 body {
@@ -1621,24 +1711,35 @@ body {
 
 /* Frosted chrome */
 .appbar {
-  background: color-mix(in srgb, var(--canvas) 66%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
+  background: color-mix(in srgb, var(--canvas) 76%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 10%, transparent);
   transition: background-color 0.25s var(--ease),
     border-color 0.25s var(--ease);
 }
 
 .card {
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  border-color: color-mix(in srgb, var(--border) 85%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 86%, transparent),
+    color-mix(in srgb, var(--surface) 70%, transparent)
+  );
+  border-color: color-mix(in srgb, var(--border) 90%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
   transition: background-color 0.25s var(--ease),
     border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 html[data-theme='dark'] .card {
-  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 86%, transparent),
+    color-mix(in srgb, var(--surface) 64%, transparent)
+  );
+  border-color: color-mix(in srgb, var(--border) 86%, transparent);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .btn-secondary {
@@ -1646,7 +1747,8 @@ html[data-theme='dark'] .card {
 }
 
 .code-panel {
-  background: color-mix(in srgb, var(--surface-sunken) 88%, transparent);
+  background: color-mix(in srgb, var(--surface-sunken) 92%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
 
 @supports not (
@@ -1662,7 +1764,12 @@ html[data-theme='dark'] .card {
 }
 
 /* Lift & press feedback */
-.btn-primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent),
+    0 10px 30px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
 .btn-secondary:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: var(--shadow-pop);
@@ -1747,6 +1854,7 @@ details[open] .script-body {
   overflow: hidden;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent), var(--secondary));
+  box-shadow: 0 0 12px var(--glow-accent);
   transition: width 0.35s var(--ease);
 }
 
@@ -1782,33 +1890,112 @@ details[open] .script-body {
 
 /* ---------- Credit badge ---------- */
 
-.credit-badge {
+.footer-credit {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0 10px;
+  gap: 8px;
+}
+
+.credit-prefix {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.credit-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 12px 0 7px;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  transition: transform 0.18s var(--ease), background-color 0.18s var(--ease),
+  background:
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--surface-alt) 88%, var(--accent)),
+        color-mix(in srgb, var(--surface) 84%, var(--secondary))
+      )
+      padding-box,
+    linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--accent) 85%, transparent),
+        color-mix(in srgb, var(--border) 80%, transparent) 48%,
+        color-mix(in srgb, var(--secondary) 70%, transparent)
+      )
+      border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 16px -10px var(--glow-accent);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease),
     border-color 0.18s var(--ease);
 }
 
-.credit-badge svg {
-  width: 12px;
-  height: 12px;
+.credit-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    color-mix(in srgb, var(--accent) 26%, transparent) 46%,
+    transparent 72%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s var(--ease);
 }
 
 .credit-badge:hover {
   transform: translateY(-1px);
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px var(--accent-border), 0 8px 22px -8px var(--glow-accent);
+}
+
+.credit-badge:hover::after {
+  transform: translateX(130%);
+}
+
+.credit-badge-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 0 10px -2px var(--glow-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.credit-badge-icon svg {
+  width: 11px;
+  height: 11px;
+}
+
+.credit-badge-name {
+  color: var(--accent);
+  background: linear-gradient(
+    120deg,
+    var(--ink) 8%,
+    color-mix(in srgb, var(--accent) 85%, var(--ink)) 68%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ---------- Settings panel ---------- */
@@ -1822,9 +2009,9 @@ details[open] .script-body {
 .settings-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 8, 14, 0.5);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  background: rgba(3, 4, 6, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 .settings-viewport {
@@ -1841,7 +2028,8 @@ details[open] .script-body {
   flex-direction: column;
   background: var(--surface);
   border-left: 1px solid var(--border);
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--shadow-pop),
+    -1px 0 0 color-mix(in srgb, var(--accent) 12%, transparent);
   animation: settings-in 0.28s var(--ease);
 }
 
@@ -2085,6 +2273,7 @@ details[open] .script-body {
 .switch.is-on {
   background: var(--accent);
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .switch.is-on .switch-thumb {

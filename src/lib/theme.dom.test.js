@@ -62,7 +62,7 @@ describe('applyAppearance', () => {
       contrast: 'high',
     });
     expect(root.propsMap.get('--font-scale')).toBe('1.1');
-    expect(meta.setAttribute).toHaveBeenCalledWith('content', '#071426');
+    expect(meta.setAttribute).toHaveBeenCalledWith('content', '#07080a');
   });
 
   it('derives accent variables for custom hex accents', async () => {
@@ -78,7 +78,7 @@ describe('applyAppearance', () => {
   it('picks dark ink for light custom accents', async () => {
     const { applyAppearance } = await import('./theme');
     applyAppearance({ appearance: appearance({ accent: '#ffffff' }) });
-    expect(root.propsMap.get('--accent-ink')).toBe('#0b1a33');
+    expect(root.propsMap.get('--accent-ink')).toBe('#0e1116');
   });
 
   it('clears custom accent variables for named accents', async () => {
@@ -88,7 +88,7 @@ describe('applyAppearance', () => {
 
     expect(root.dataset.accent).toBe('rose');
     expect(root.propsMap.has('--accent')).toBe(false);
-    expect(meta.setAttribute).toHaveBeenCalledWith('content', '#f8f6f1');
+    expect(meta.setAttribute).toHaveBeenCalledWith('content', '#f6f7f9');
   });
 
   it('falls back to the brand accent for unknown accent ids', async () => {

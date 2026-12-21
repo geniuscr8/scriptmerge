@@ -31,7 +31,7 @@ describe('migratePreferences', () => {
       appearance: { theme: 42, unknown: 'x' },
       unknown: { a: 1 },
     });
-    expect(result.appearance.theme).toBe('system');
+    expect(result.appearance.theme).toBe('dark');
     expect(result).not.toHaveProperty('unknown');
     expect(result.appearance).not.toHaveProperty('unknown');
   });
@@ -104,7 +104,7 @@ describe('migratePreferences', () => {
     });
 
     expect(result.appearance).toMatchObject({
-      theme: 'system',
+      theme: 'dark',
       density: 'comfortable',
       radius: 'default',
       motion: 'full',
