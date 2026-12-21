@@ -92,18 +92,6 @@ export default function ScriptList({ scripts, onRemoveScript }) {
                       byteLength(script.isExternal ? script.src : script.content),
                     )}
                   </span>
-                  <button
-                    type="button"
-                    className="icon-btn is-danger"
-                    aria-label={`Remove ${script.fileName} script ${index + 1}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
-                      onRemoveScript(script.id);
-                    }}
-                  >
-                    <Icon glyph={Xmark} />
-                  </button>
                 </summary>
                 <pre className="script-body">
                   {script.isExternal
@@ -111,6 +99,14 @@ export default function ScriptList({ scripts, onRemoveScript }) {
                     : script.content || '// empty script tag'}
                 </pre>
               </details>
+              <button
+                type="button"
+                className="icon-btn is-danger script-remove"
+                aria-label={`Remove ${script.fileName} script ${index + 1}`}
+                onClick={() => onRemoveScript(script.id)}
+              >
+                <Icon glyph={Xmark} />
+              </button>
             </li>
           ))}
         </ul>

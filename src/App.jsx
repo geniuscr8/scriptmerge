@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Code, Github, Moon, Sparkles, Sun, Trash } from 'meteor-icons';
+import { Code, Gear, Github, Moon, Sparkles, Sun, Trash } from 'meteor-icons';
 import Icon from './components/Icon';
 import FileUpload from './components/FileUpload';
 import ScriptList from './components/ScriptList';
 import ScriptMerge from './components/ScriptMerge';
+import SettingsPanel from './components/SettingsPanel';
 import StatsCard from './components/StatsCard';
+import { buildBundle } from './lib/merge';
+import { useAppStore } from './store/useAppStore';
 
 const REPO_URL = 'https://github.com/geniuscr8/scriptmerge';
 
@@ -20,18 +23,28 @@ export default function App() {
   const [testResult, setTestResult] = useState(null);
   const [uploadError, setUploadError] = useState('');
   const [parseProgress, setParseProgress] = useState({ done: 0, total: 0 });
-  const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme || 'dark',
+  const appearanceTheme = useAppStore((s) => s.preferences.appearance.theme);
+  const mergeSettings = useAppStore((s) => s.preferences.merge);
+  const org = useAppStore((s) => s.preferences.org);
+  const openSettings = useAppStore((s) => s.openSettings);
+  const updateAppearance = useAppStore((s) => s.updateAppearance);
+  const [systemDark, setSystemDark] = useState(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
   );
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('sm-theme', theme);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [theme]);
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event) => setSystemDark(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  const theme =
+    appearanceTheme === 'system'
+      ? systemDark
+        ? 'dark'
+        : 'light'
+      : appearanceTheme;
 
   const invalidateOutput = () => {
     setMergedScript('');
@@ -128,25 +141,9 @@ export default function App() {
   };
 
   const handleMerge = () => {
-    const external = scripts.filter((s) => s.isExternal).length;
-    const inline = scripts.length - external;
-
-    let combined = `/* =====================================================\n`;
-    combined += ` * ScriptMerge consolidated bundle\n`;
-    combined += ` * Scripts: ${scripts.length} (${inline} inline, ${external} external)\n`;
-    combined += ` * Generated: ${new Date().toISOString()}\n`;
-    combined += ` * ===================================================== */\n`;
-
-    scripts.forEach((script) => {
-      combined += `\n/* --- ${script.fileName}${
-        script.src ? ` → ${script.src}` : ''
-      } --- */\n`;
-      combined += script.isExternal
-        ? `// external script reference: ${script.src}\n`
-        : `${script.content}\n`;
-    });
-
-    setMergedScript(combined);
+    setMergedScript(
+      buildBundle({ scripts, settings: mergeSettings, org }),
+    );
     setTestResult(null);
   };
 
@@ -192,7 +189,11 @@ export default function App() {
         <div className="appbar-inner">
           <a className="brand" href="./" aria-label="ScriptMerge home">
             <span className="brand-mark" aria-hidden="true">
-              <Icon glyph={Code} />
+              {org.logo ? (
+                <img className="brand-logo" src={org.logo} alt="" />
+              ) : (
+                <Icon glyph={Code} />
+              )}
             </span>
             <span>
               <span className="brand-name">ScriptMerge</span>
@@ -204,7 +205,18 @@ export default function App() {
             <button
               type="button"
               className="btn btn-ghost btn-icon"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              onClick={openSettings}
+              aria-label="Open settings"
+              title="Settings"
+            >
+              <Icon glyph={Gear} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon"
+              onClick={() =>
+                updateAppearance({ theme: theme === 'dark' ? 'light' : 'dark' })
+              }
               aria-label={`Switch to ${
                 theme === 'dark' ? 'light' : 'dark'
               } theme`}
@@ -299,6 +311,12 @@ export default function App() {
             <span>React 19 + Vite</span>
             <span className="footer-dot" aria-hidden="true" />
             <span>Powered by AntiGem</span>
+            {org.name && (
+              <>
+                <span className="footer-dot" aria-hidden="true" />
+                <span>{org.name}</span>
+              </>
+            )}
             <span className="footer-credit">
               Crafted by
               <span className="credit-badge" title="Credits">
@@ -309,6 +327,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <SettingsPanel />
     </div>
   );
 }

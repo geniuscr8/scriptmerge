@@ -13,6 +13,7 @@ import { saveAs } from 'file-saver';
 import Icon from './Icon';
 import { byteLength, formatBytes } from '../lib/format';
 import { createZip } from '../lib/zip';
+import { useAppStore } from '../store/useAppStore';
 
 async function copyText(text) {
   try {
@@ -40,6 +41,7 @@ export default function ScriptMerge({
   testResult,
 }) {
   const [copied, setCopied] = useState(false);
+  const editor = useAppStore((s) => s.preferences.editor);
 
   const lines = mergedScript ? mergedScript.split('\n') : [];
   const size = formatBytes(byteLength(mergedScript));
@@ -183,16 +185,21 @@ export default function ScriptMerge({
             </div>
           </div>
           <pre
-            className="code-body"
+            className={`code-body is-${editor.fontSize}${
+              editor.wordWrap ? ' is-wrap' : ''
+            }`}
+            style={{ tabSize: editor.tabWidth }}
             tabIndex={0}
             aria-label="Merged JavaScript bundle"
           >
             <code>
               {lines.map((line, index) => (
                 <div className="code-line" key={index}>
-                  <span className="code-num" aria-hidden="true">
-                    {index + 1}
-                  </span>
+                  {editor.lineNumbers && (
+                    <span className="code-num" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                  )}
                   <span className="code-text">{line || '\u00a0'}</span>
                 </div>
               ))}

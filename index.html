@@ -6,21 +6,65 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="description" content="ScriptMerge extracts every script tag from your HTML files, merges them into one bundle, validates the syntax and exports JS or ZIP." />
-    <meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta
+      name="description"
+      content="ScriptMerge extracts every script tag from your HTML files, merges them into one bundle, validates the syntax and exports JS or ZIP."
+    />
+    <meta name="theme-color" content="#0a0c11" />
     <title>ScriptMerge · Extract, merge &amp; validate scripts</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script>
-      // Set the theme before first paint to avoid a flash.
+      // Apply appearance preferences before first paint to avoid a flash.
+      // Mirrors src/lib/theme.js; keep the storage shape in sync.
       (function () {
+        var appearance = {
+          theme: 'system',
+          accent: 'indigo',
+          density: 'comfortable',
+          radius: 'default',
+          motion: 'full',
+          contrast: 'normal',
+          fontScale: 100,
+        };
         try {
-          var stored = localStorage.getItem('sm-theme');
-          var theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-          document.documentElement.dataset.theme = theme;
+          var raw = localStorage.getItem('sm-preferences-v1');
+          if (raw) {
+            var stored = JSON.parse(raw);
+            if (stored && stored.appearance) {
+              for (var key in appearance) {
+                if (stored.appearance[key] != null) {
+                  appearance[key] = stored.appearance[key];
+                }
+              }
+            }
+          } else {
+            var legacy = localStorage.getItem('sm-theme');
+            if (legacy === 'light' || legacy === 'dark') {
+              appearance.theme = legacy;
+            }
+          }
         } catch (e) {
-          document.documentElement.dataset.theme = 'dark';
+          /* storage unavailable: use defaults */
         }
+        var root = document.documentElement;
+        var dark =
+          appearance.theme === 'dark' ||
+          (appearance.theme === 'system' &&
+            matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.dataset.accent = /^#/.test(appearance.accent)
+          ? 'custom'
+          : appearance.accent;
+        root.dataset.density = appearance.density;
+        root.dataset.radius = appearance.radius;
+        root.dataset.motion = appearance.motion;
+        root.dataset.contrast = appearance.contrast;
+        root.style.setProperty('--font-scale', String(appearance.fontScale / 100));
+        if (/^#/.test(appearance.accent)) {
+          root.style.setProperty('--accent', appearance.accent);
+        }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0a0c11' : '#f5f6f8');
       })();
     </script>
   </head>
