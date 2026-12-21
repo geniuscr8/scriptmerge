@@ -1,0 +1,120 @@
+import React, { useMemo, useState } from 'react';
+import { ChevronRight, Terminal, Xmark } from 'meteor-icons';
+import Icon from './Icon';
+import { byteLength, firstLine, formatBytes } from '../lib/format';
+
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'inline', label: 'Inline' },
+  { id: 'external', label: 'External' },
+];
+
+export default function ScriptList({ scripts, onRemoveScript }) {
+  const [filter, setFilter] = useState('all');
+
+  const counts = useMemo(
+    () => ({
+      all: scripts.length,
+      inline: scripts.filter((s) => !s.isExternal).length,
+      external: scripts.filter((s) => s.isExternal).length,
+    }),
+    [scripts],
+  );
+
+  const visible = scripts.filter((s) =>
+    filter === 'all' ? true : filter === 'inline' ? !s.isExternal : s.isExternal,
+  );
+
+  return (
+    <section className="card" aria-labelledby="scripts-title">
+      <div className="card-head">
+        <div>
+          <p className="step-label">Step 2 · Extract</p>
+          <h2 className="card-title" id="scripts-title">
+            Scripts found
+          </h2>
+        </div>
+        {scripts.length > 0 && (
+          <div className="seg" role="group" aria-label="Filter scripts by type">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                className={`seg-btn${filter === f.id ? ' is-active' : ''}`}
+                aria-pressed={filter === f.id}
+                onClick={() => setFilter(f.id)}
+              >
+                {f.label}
+                <span>{counts[f.id]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {scripts.length === 0 ? (
+        <div className="empty">
+          <Icon glyph={Terminal} />
+          <p className="empty-title">No scripts extracted yet</p>
+          <p className="empty-copy">
+            Upload an HTML file and every inline and external script tag will
+            show up here for review.
+          </p>
+        </div>
+      ) : visible.length === 0 ? (
+        <div className="empty is-compact">
+          No {filter} scripts in this set.
+        </div>
+      ) : (
+        <ul className="script-list" aria-label="Extracted scripts">
+          {visible.map((script, index) => (
+            <li key={script.id} className="script-item">
+              <details>
+                <summary>
+                  <Icon glyph={ChevronRight} className="chev" />
+                  <span className="script-file" title={script.fileName}>
+                    {script.fileName}
+                  </span>
+                  <span
+                    className={`badge ${
+                      script.isExternal ? 'badge-warning' : 'badge-accent'
+                    }`}
+                  >
+                    {script.isExternal ? 'external' : 'inline'}
+                  </span>
+                  <span className="script-preview">
+                    {script.isExternal
+                      ? script.src
+                      : firstLine(script.content) || '// empty'}
+                  </span>
+                  <span className="script-size">
+                    {formatBytes(
+                      byteLength(script.isExternal ? script.src : script.content),
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    className="icon-btn is-danger"
+                    aria-label={`Remove ${script.fileName} script ${index + 1}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      onRemoveScript(script.id);
+                    }}
+                  >
+                    <Icon glyph={Xmark} />
+                  </button>
+                </summary>
+                <pre className="script-body">
+                  {script.isExternal
+                    ? `/* External script reference */\n${script.src}`
+                    : script.content || '// empty script tag'}
+                </pre>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
