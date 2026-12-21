@@ -928,44 +928,122 @@ a {
   white-space: pre;
 }
 
-/* ---------- Stat strip ---------- */
+/* ---------- Stat cards ---------- */
 
-.stat-strip {
+.stat-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  gap: 12px;
 }
 
-.stat {
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease), background-color 0.22s var(--ease);
+  animation: rise 0.35s var(--ease) backwards;
+}
+
+html[data-theme='dark'] .stat-card {
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+}
+
+/* Sheen sweep on hover */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.09) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.6s var(--ease);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-pop);
+}
+
+.stat-card:hover::after {
+  transform: translateX(130%);
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+.stat-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.08) rotate(-4deg);
+  background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface));
+}
+
+.stat-body {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 12px 16px;
-  background: var(--surface);
-  min-width: 0;
 }
 
-.stat dt {
+.stat-label {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.stat dd {
+.stat-value {
   font-size: 18px;
   font-weight: 700;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  animation: stat-pop 0.28s var(--ease);
+}
+
+@keyframes stat-pop {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -1097,8 +1175,7 @@ a {
   }
 }
 
-.card,
-.stat-strip {
+.card {
   animation: rise 0.35s var(--ease) both;
 }
 
@@ -1130,6 +1207,10 @@ a {
 @media (max-width: 1023px) {
   .workbench {
     grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1199,19 +1280,24 @@ a {
     font-size: 11px;
   }
 
-  .stat-strip {
+  .stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .stat:last-child {
+  .stat-card:last-child {
     grid-column: span 2;
   }
 
-  .stat {
-    padding: 10px 14px;
+  .stat-card {
+    padding: 12px 14px;
   }
 
-  .stat dd {
+  .stat-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .stat-value {
     font-size: 16px;
   }
 
@@ -1344,17 +1430,6 @@ html[data-theme='dark'] .card {
   background: color-mix(in srgb, var(--surface) 62%, transparent);
 }
 
-.stat-strip {
-  background: color-mix(in srgb, var(--border) 65%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-}
-
-.stat {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  transition: background-color 0.25s var(--ease);
-}
-
 .btn-secondary {
   background: color-mix(in srgb, var(--surface) 65%, transparent);
 }
@@ -1367,7 +1442,7 @@ html[data-theme='dark'] .card {
     (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
   ) {
   .card,
-  .stat {
+  .stat-card {
     background: var(--surface);
   }
   .appbar {
