@@ -10,6 +10,7 @@ import {
   Terminal,
 } from 'meteor-icons';
 import packageInfo from '../../package.json';
+import CodeBlock from './CodeBlock';
 import Icon from './Icon';
 import {
   BUNDLE_FILENAME,
@@ -74,7 +75,7 @@ export default function ScriptMerge({
     <section className="card" aria-labelledby="output-title">
       <div className="card-head">
         <div>
-          <p className="step-label">Step 3 · Output</p>
+          <p className="step-label">Step 4 · Output</p>
           <h2 className="card-title" id="output-title">
             Bundle
           </h2>
@@ -158,27 +159,11 @@ export default function ScriptMerge({
               </button>
             </div>
           </div>
-          <pre
-            className={`code-body is-${editor.fontSize}${
-              editor.wordWrap ? ' is-wrap' : ''
-            }`}
-            style={{ tabSize: editor.tabWidth }}
-            tabIndex={0}
-            aria-label="Merged JavaScript bundle"
-          >
-            <code>
-              {lines.map((line, index) => (
-                <span className="code-line" key={index}>
-                  {editor.lineNumbers && (
-                    <span className="code-num" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                  )}
-                  <span className="code-text">{line || '\u00a0'}</span>
-                </span>
-              ))}
-            </code>
-          </pre>
+          <CodeBlock
+            code={mergedScript}
+            editor={editor}
+            ariaLabel="Merged JavaScript bundle"
+          />
         </div>
       ) : (
         <div className="empty">

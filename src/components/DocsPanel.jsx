@@ -4,6 +4,7 @@ import {
   ArrowUpDown,
   BookOpen,
   Bookmark,
+  Books,
   BoxArchive,
   BracketsCurly,
   Building,
@@ -18,6 +19,7 @@ import {
   Database,
   Devices,
   Download,
+  Eye,
   FileCode,
   Filter,
   Github,
@@ -47,6 +49,8 @@ const REPO_URL = 'https://github.com/geniuscr8/scriptmerge';
 const SECTION_ICONS = {
   rocket: Rocket,
   upload: Upload,
+  books: Books,
+  eye: Eye,
   layers: Layers,
   shield: ShieldCheck,
   sliders: Sliders,
@@ -55,6 +59,8 @@ const SECTION_ICONS = {
 };
 
 const ITEM_ICONS = {
+  books: Books,
+  eye: Eye,
   file: FileCode,
   code: Code,
   link: Link,

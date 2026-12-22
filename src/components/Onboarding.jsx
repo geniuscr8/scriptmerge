@@ -58,12 +58,12 @@ const HOW_TO = [
   {
     icon: Upload,
     title: 'Add sources',
-    body: 'Drop HTML, HTM or JS files onto Upload files — or load the sample page. Everything parses instantly in your browser.',
+    body: 'Drop HTML, HTM or JS files onto Upload files, or add ready-made helpers from the Library. Everything parses instantly in your browser.',
   },
   {
     icon: ListChecks,
     title: 'Review extracted scripts',
-    body: 'Filter inline vs. external, expand rows to inspect the code and remove scripts you do not want in the bundle.',
+    body: 'Filter inline vs. external, expand rows to inspect the code and remove scripts you do not want in the bundle. Live preview updates as you go.',
   },
   {
     icon: Rocket,
@@ -144,10 +144,11 @@ function HowToSlide() {
       <div className="tour-heading">
         <p className="tour-eyebrow">How to use</p>
         <DialogTitle className="tour-title">
-          Three steps from upload to export
+          From upload to export
         </DialogTitle>
         <p className="tour-copy">
-          Follow the numbered cards in the workbench, left to right.
+          Follow the numbered cards in the workbench — they guide you from
+          sources to final output.
         </p>
       </div>
       <ol className="tour-steps">

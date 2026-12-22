@@ -93,6 +93,9 @@ export default function ScriptList({ scripts, onRemoveScript, onLoadSample }) {
                   >
                     {script.isExternal ? 'external' : 'inline'}
                   </span>
+                  {script.snippetId && (
+                    <span className="badge badge-secondary">library</span>
+                  )}
                   <span className="script-preview">
                     {script.isExternal
                       ? script.src

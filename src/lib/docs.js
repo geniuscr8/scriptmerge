@@ -11,22 +11,26 @@ export const DOCS_SECTIONS = [
     eyebrow: 'Getting started',
     title: 'Quick start',
     intro:
-      'ScriptMerge turns scattered `<script>` tags into one reviewable JavaScript bundle in three steps — entirely on your device.',
+      'ScriptMerge turns scattered `<script>` tags into one reviewable JavaScript bundle in four steps — entirely on your device.',
     blocks: [
       {
         type: 'steps',
         items: [
           {
             title: 'Add sources',
-            body: 'Drop HTML, HTM or JS files onto the upload card, browse for them, or use the preloaded sample page. Files are read one at a time in the order you add them.',
+            body: 'Drop HTML, HTM or JS files onto the upload card, browse for them, or add ready-made helpers from the Library. Files are read one at a time in the order you add them.',
           },
           {
             title: 'Review extracted scripts',
             body: 'Step 2 lists every script tag in document order. Filter inline vs. external, expand a row to inspect the code and remove anything you do not want in the bundle.',
           },
           {
+            title: 'Check the live preview',
+            body: 'Step 3 Preview renders the merged bundle with syntax highlighting as you change scripts, library snippets or merge settings — before you build the final output.',
+          },
+          {
             title: 'Merge, validate & export',
-            body: 'Tune merge options in Settings, click Merge scripts, run Validate to syntax-check with Acorn, then copy the bundle or download it as `.js` or `.zip`.',
+            body: 'Click Merge scripts in Step 4 Output, run Validate to syntax-check with Acorn, then copy the bundle or download it as `.js` or `.zip`.',
           },
         ],
       },
@@ -85,6 +89,83 @@ export const DOCS_SECTIONS = [
         type: 'note',
         title: 'Preloaded sample',
         body: 'The workbench starts with `sample-page.html` — one external reference and two inline scripts. After clearing it, use Load sample scripts in Step 2 to bring it back.',
+      },
+    ],
+  },
+  {
+    id: 'library',
+    label: 'Library',
+    icon: 'books',
+    eyebrow: 'Ready-made helpers',
+    title: 'Snippet library',
+    intro:
+      'The Library card contains small, dependency-free helpers you can add to the workspace as source scripts in one click.',
+    blocks: [
+      {
+        type: 'list',
+        items: [
+          {
+            icon: 'books',
+            title: 'Adding snippets',
+            body: 'Click Add on any library snippet. It creates a source file and script entry, appears in Step 2 with a `library` badge, and merges exactly like an uploaded JS file.',
+          },
+          {
+            icon: 'filter',
+            title: 'Categories',
+            body: 'Filter the library by All, DOM, Utility, Network or Storage to find helpers quickly. The count pill shows how many snippets match the active filter.',
+          },
+          {
+            icon: 'eye',
+            title: 'Preview the source',
+            body: 'Click Preview on a snippet to expand its highlighted source inline before adding it.',
+          },
+          {
+            icon: 'shield',
+            title: 'Built-in & local',
+            body: 'All snippets ship with the app — no network fetch is needed. Removing a library script from Step 2 also removes its library source file.',
+          },
+        ],
+      },
+      {
+        type: 'note',
+        title: 'Included helpers',
+        body: 'DOM ready, debounce, throttle, fetch JSON, async retry, safe storage, query params and clipboard helpers are included out of the box.',
+      },
+    ],
+  },
+  {
+    id: 'preview',
+    label: 'Preview',
+    icon: 'eye',
+    eyebrow: 'Step 3 · Live',
+    title: 'Live preview',
+    intro:
+      'Preview shows the bundle that the current scripts and merge settings will produce, updating automatically as you work.',
+    blocks: [
+      {
+        type: 'list',
+        items: [
+          {
+            icon: 'eye',
+            title: 'Always current',
+            body: 'The preview is rebuilt from the scripts list, active merge settings and organization name/license whenever any of them change.',
+          },
+          {
+            icon: 'code',
+            title: 'Highlighted output',
+            body: 'Keyword, string, comment, number and function tokens are highlighted with real spans, and the preview follows your editor preferences for font size, line numbers, tab width and wrapping.',
+          },
+          {
+            icon: 'layers',
+            title: 'Preview vs. Output',
+            body: 'Preview is read-only and live. Click Merge scripts in Step 4 Output to create the exportable bundle with a fixed timestamp for validation, copying and downloads.',
+          },
+        ],
+      },
+      {
+        type: 'note',
+        title: 'Nothing is executed',
+        body: 'Syntax highlighting is passive tokenization: the preview never runs your JavaScript, and validation only parses it with Acorn.',
       },
     ],
   },
@@ -163,7 +244,7 @@ export const DOCS_SECTIONS = [
     id: 'validate',
     label: 'Validate',
     icon: 'shield',
-    eyebrow: 'Step 3 · Output',
+    eyebrow: 'Step 4 · Output',
     title: 'Validate, copy & export',
     intro:
       'Validate parses your JavaScript with Acorn — it checks syntax without ever executing a line.',
@@ -327,6 +408,16 @@ export const DOCS_SECTIONS = [
             question: 'Why is an external script empty?',
             answer:
               'Only the src reference is kept — remote files are never fetched. The bundle adds a comment marker showing the URL.',
+          },
+          {
+            question: 'How is Preview different from Output?',
+            answer:
+              'Preview is generated live from your current scripts and merge settings with syntax highlighting. Output is built when you click Merge scripts, giving you a fixed bundle for validation, copy and downloads.',
+          },
+          {
+            question: 'Where do library snippets come from?',
+            answer:
+              'They are built into the app and work offline. Clicking Add inserts the snippet as a source script in your workspace; nothing is fetched from the network.',
           },
           {
             question: 'How do I validate ES module syntax?',

@@ -71,6 +71,24 @@ contrast targets and green / deep blue brand accents.
 - Editing merge or organization settings automatically invalidates stale
   bundle output.
 
+### Preview
+
+- Live, syntax-highlighted preview of the merged bundle that updates as
+  scripts, library snippets, merge settings and organization details change.
+- Follows editor preferences for font size, line numbers, tab width and word
+  wrap, with a wrapper badge and bundle size/line count.
+- Read-only and passive: previewing never executes your code.
+
+### Snippet library
+
+- Built-in library of eight dependency-free helpers across DOM, Utility,
+  Network and Storage categories: DOM ready, debounce, throttle, fetch JSON,
+  async retry, safe storage, query params and clipboard.
+- Add any snippet as a source script in one click — it appears in Step 2 with a
+  `library` badge, merges like an uploaded file and can be removed cleanly.
+- Category filters, inline highlighted source preview and a compact collapsed
+  list with “Show all” on smaller screens.
+
 ### Validate & export
 
 - Syntax validation with `acorn` — the bundle is parsed, never executed.
@@ -91,6 +109,9 @@ contrast targets and green / deep blue brand accents.
   defaults and organization name/license/logo branding.
 - Versioned preference schema with migrations, validation and shareable
   presets.
+- Responsive layout tuned for phones and tablets: compact app bar, two-column
+  stats that collapse cleanly on narrow screens, full-width controls, wrapped
+  toolbars, scrollable code panels and touch-friendly buttons.
 
 ### Guidance & onboarding
 
@@ -114,7 +135,9 @@ contrast targets and green / deep blue brand accents.
    locally.
 2. **Extract** — review the scripts found, filter inline vs. external and
    remove anything you do not need.
-3. **Output** — merge, validate and copy or download the finished bundle.
+3. **Preview** — the live syntax-highlighted preview updates automatically as
+   scripts, library additions and settings change.
+4. **Output** — merge, validate and copy or download the finished bundle.
 
 ## Getting started
 
@@ -193,11 +216,12 @@ docs/screenshots/ App screenshots used in this README
 electron/         Electron main process (secure app:// shell)
 android/          Capacitor Android project (Gradle)
 src/
-  components/     UI components (upload, scripts, merge output, settings,
-                  documentation handbook, first-run tour)
+  components/     UI components (upload, library, scripts, live preview,
+                  merge output, settings, documentation handbook, tour)
   lib/            Pure reusable logic: merge, zip, preferences, presets,
                   validation, export, clipboard, formatting, ids, samples,
-                  documentation content, onboarding state
+                  documentation content, onboarding state, library snippets,
+                  syntax highlighting
   store/          Zustand app store with preference persistence
 public/           Static assets and first-paint theme boot script
 scripts/          Android shared-storage preload shim

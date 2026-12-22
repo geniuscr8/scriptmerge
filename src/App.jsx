@@ -1,14 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Code, Gear, Github, Moon, Sparkles, Sun, Trash } from 'meteor-icons';
 import Icon from './components/Icon';
 import DocsPanel from './components/DocsPanel';
 import FileUpload from './components/FileUpload';
+import LibraryCard from './components/LibraryCard';
 import Onboarding from './components/Onboarding';
+import PreviewCard from './components/PreviewCard';
 import ScriptList from './components/ScriptList';
 import ScriptMerge from './components/ScriptMerge';
 import SettingsPanel from './components/SettingsPanel';
 import StatsCard from './components/StatsCard';
 import { createId } from './lib/id';
+import {
+  createLibraryFileEntry,
+  createLibraryScript,
+} from './lib/library';
 import { buildBundle } from './lib/merge';
 import { createSampleWorkspace } from './lib/sample';
 import {
@@ -115,7 +121,24 @@ export default function App() {
   };
 
   const handleRemoveScript = (scriptId) => {
+    const target = scripts.find((script) => script.id === scriptId);
     setScripts((prev) => prev.filter((s) => s.id !== scriptId));
+    if (target?.snippetId) {
+      setFiles((prev) => prev.filter((f) => f.id !== target.fileId));
+    }
+    invalidateOutput();
+  };
+
+  const handleAddSnippet = (snippet) => {
+    const fileId = createId();
+    setFiles((prev) => [
+      ...prev,
+      createLibraryFileEntry(snippet, fileId),
+    ]);
+    setScripts((prev) => [
+      ...prev,
+      createLibraryScript(snippet, fileId),
+    ]);
     invalidateOutput();
   };
 
@@ -158,6 +181,14 @@ export default function App() {
   };
 
   const fileEntries = withScriptCounts(files, scripts);
+  const addedSnippetIds = useMemo(
+    () => scripts.map((script) => script.snippetId).filter(Boolean),
+    [scripts],
+  );
+  const previewScript = useMemo(() => {
+    if (scripts.length === 0) return '';
+    return buildBundle({ scripts, settings: mergeSettings, org });
+  }, [scripts, mergeSettings, org]);
 
   return (
     <div className="app-shell">
@@ -228,8 +259,8 @@ export default function App() {
             <p className="eyebrow">Developer tool</p>
             <h1>Script workbench</h1>
             <p className="intro-copy">
-              Upload HTML or JS sources, extract every script tag, merge them
-              into one bundle, validate the syntax and export.
+              Upload HTML or JS sources, add helpers from the library, preview
+              the merged bundle live, validate the syntax and export.
             </p>
           </div>
           {files.length > 0 && (
@@ -260,6 +291,10 @@ export default function App() {
               error={uploadError}
               progress={parseProgress}
             />
+            <LibraryCard
+              onAddSnippet={handleAddSnippet}
+              addedSnippetIds={addedSnippetIds}
+            />
           </div>
 
           <div className="workbench-main">
@@ -267,6 +302,11 @@ export default function App() {
               scripts={scripts}
               onRemoveScript={handleRemoveScript}
               onLoadSample={handleLoadSample}
+            />
+            <PreviewCard
+              code={previewScript}
+              scriptCount={scripts.length}
+              wrapper={mergeSettings.outputWrapper}
             />
             <ScriptMerge
               mergedScript={mergedScript}

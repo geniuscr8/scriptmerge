@@ -57,6 +57,8 @@ describe('in-app documentation content', () => {
     for (const topic of [
       'Quick start',
       'Sources & extraction',
+      'Snippet library',
+      'Live preview',
       'Merge & bundle rules',
       'Validate, copy & export',
       'Settings & customization',
@@ -72,6 +74,8 @@ describe('in-app documentation content', () => {
     expect(keys).toEqual([
       'rocket',
       'upload',
+      'books',
+      'eye',
       'layers',
       'shield',
       'sliders',

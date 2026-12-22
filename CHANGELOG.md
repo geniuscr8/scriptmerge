@@ -21,6 +21,14 @@ All notable changes to this project are documented here. The format follows
 - Three-screen first-run welcome tour (tool introduction, features, how to
   use) persisted locally so it only appears once; replayable from the
   handbook, and reset by Clear local data in Settings → Privacy.
+- Step 3 live Preview section with syntax-highlighted merged output that
+  updates as scripts and merge settings change, plus an eight-snippet Library
+  section with category filters, inline source previews and one-click Add.
+- Improved mobile responsiveness: compact app bar at narrow widths, refined
+  two-column stat cards, full-width card actions and filters, wrapped code
+  toolbars, collapsible library on small screens and touch-friendly controls.
+- In-app documentation now covers the Preview and Library sections, and the
+  onboarding tour mentions library helpers and live preview.
 
 ### Fixed
 
