@@ -46,7 +46,7 @@ export default function AppearanceSection() {
           .join('')}`
       : isCustomAccent
         ? appearance.accent
-        : '#ffd23f';
+        : '#22c55e';
 
   return (
     <div className="settings-section">

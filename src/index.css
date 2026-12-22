@@ -2,13 +2,13 @@
 
 /* ==========================================================================
    ScriptMerge design system
-   Brand: yellow gold primary · electric deep blue secondary.
+   Brand: deep rich green primary · electric deep blue secondary.
    Aesthetic: futuristic modern glass on charcoal deep black.
    Three tiers: 1) primitives, 2) semantic tokens, 3) component tokens.
 
    Appearance preferences (src/lib/theme.js) switch attributes on <html>:
      data-theme    light | dark
-     data-accent   gold | deepblue | bronze | royal | emerald | rose | custom
+     data-accent   green | deepblue | bronze | royal | emerald | rose | custom
      data-density  comfortable | compact
      data-radius   sharp | default | round
      data-motion   full | reduced | off
@@ -46,11 +46,11 @@
   --night-8: #f2f4f8;
 
   /* Accent ramps (300/400 for dark, 600/700 for light) */
-  /* Primary · yellow gold */
-  --gold-300: #ffe38a;
-  --gold-400: #ffd23f;
-  --gold-600: #8f6800;
-  --gold-700: #6e5000;
+  /* Primary · deep rich green */
+  --green-300: #6ee7a8;
+  --green-400: #22c55e;
+  --green-600: #166534;
+  --green-700: #14532d;
 
   /* Secondary · deep blue (electric) */
   --deepblue-300: #9cc4ff;
@@ -79,8 +79,8 @@
   --rose-700: #be123c;
 
   /* Status */
-  --green-600: #067647;
-  --green-400: #4ade80;
+  --status-green-600: #067647;
+  --status-green-400: #4ade80;
   --red-600: #b42318;
   --red-400: #fb7185;
   --amber-status-600: #b54708;
@@ -101,9 +101,9 @@
   --ink-2: var(--gray-700);
   --muted: var(--gray-500);
 
-  /* Accent (default preset: yellow gold) */
-  --accent: var(--gold-600);
-  --accent-strong: var(--gold-700);
+  /* Accent (default preset: green) */
+  --accent: var(--green-600);
+  --accent-strong: var(--green-700);
   --accent-ink: var(--white);
   --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 28%, transparent);
@@ -116,7 +116,7 @@
   --secondary-border: color-mix(in srgb, var(--secondary) 26%, transparent);
 
   /* Meaning colors */
-  --success: var(--green-600);
+  --success: var(--status-green-600);
   --success-soft: color-mix(in srgb, var(--success) 10%, transparent);
   --success-border: color-mix(in srgb, var(--success) 25%, transparent);
 
@@ -151,8 +151,8 @@ html[data-theme="dark"] {
   --ink-2: var(--night-7);
   --muted: var(--night-6);
 
-  --accent: var(--gold-400);
-  --accent-strong: var(--gold-300);
+  --accent: var(--green-400);
+  --accent-strong: var(--green-300);
   --accent-ink: var(--night-0);
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --accent-border: color-mix(in srgb, var(--accent) 32%, transparent);
@@ -163,7 +163,7 @@ html[data-theme="dark"] {
   --secondary-soft: color-mix(in srgb, var(--secondary) 14%, transparent);
   --secondary-border: color-mix(in srgb, var(--secondary) 32%, transparent);
 
-  --success: var(--green-400);
+  --success: var(--status-green-400);
   --success-soft: color-mix(in srgb, var(--success) 12%, transparent);
   --success-border: color-mix(in srgb, var(--success) 28%, transparent);
 
@@ -183,7 +183,7 @@ html[data-theme="dark"] {
 }
 
 /* Accent presets · light first, dark overrides after.
-   Gold is the default (defined on :root), so it only needs a dark override. */
+   Green is the default (defined on :root), so it only needs a dark override. */
 html[data-accent="deepblue"] {
   --accent: var(--deepblue-600);
   --accent-strong: var(--deepblue-700);
@@ -2299,8 +2299,8 @@ details[open] .script-body {
 }
 
 /* Swatches preview the accent as it appears in the active theme. */
-.swatch[data-preset='gold'] {
-  background: var(--gold-600);
+.swatch[data-preset='green'] {
+  background: var(--green-600);
 }
 .swatch[data-preset='deepblue'] {
   background: var(--deepblue-600);
@@ -2317,8 +2317,8 @@ details[open] .script-body {
 .swatch[data-preset='rose'] {
   background: var(--rose-600);
 }
-html[data-theme='dark'] .swatch[data-preset='gold'] {
-  background: var(--gold-400);
+html[data-theme='dark'] .swatch[data-preset='green'] {
+  background: var(--green-400);
 }
 html[data-theme='dark'] .swatch[data-preset='deepblue'] {
   background: var(--deepblue-300);

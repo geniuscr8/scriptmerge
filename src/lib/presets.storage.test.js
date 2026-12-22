@@ -62,7 +62,7 @@ describe('preset persistence', () => {
     expect(loaded).toHaveLength(1);
     expect(loaded[0]).toMatchObject({ id: 'legacy', name: 'Old preset' });
     expect(loaded[0].preferences.appearance).toMatchObject({
-      accent: 'gold',
+      accent: 'green',
       theme: 'dark',
     });
     // Missing sections are filled from defaults so applying is always safe.

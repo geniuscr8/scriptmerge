@@ -66,25 +66,26 @@ describe('migratePreferences', () => {
     );
   });
 
-  it('re-maps retired v1 accent ids onto the brand palette', () => {
-    expect(accentFor('indigo')).toBe('gold');
-    expect(accentFor('amber')).toBe('gold');
+  it('re-maps retired accent ids onto the brand palette', () => {
+    expect(accentFor('gold')).toBe('green');
+    expect(accentFor('indigo')).toBe('green');
+    expect(accentFor('amber')).toBe('green');
     expect(accentFor('violet')).toBe('deepblue');
     expect(accentFor('cyan')).toBe('royal');
     // Current presets and custom colors are left untouched.
-    expect(accentFor('gold')).toBe('gold');
+    expect(accentFor('green')).toBe('green');
     expect(accentFor('rose')).toBe('rose');
     expect(accentFor('#123456')).toBe('#123456');
   });
 
-  it('defaults to the yellow gold brand accent', () => {
-    expect(DEFAULT_PREFERENCES.appearance.accent).toBe('gold');
+  it('defaults to the green brand accent', () => {
+    expect(DEFAULT_PREFERENCES.appearance.accent).toBe('green');
   });
 
-  it('falls back to gold for unknown accent ids and preserves hex colors', () => {
-    expect(accentFor('neon')).toBe('gold');
-    expect(accentFor('')).toBe('gold');
-    expect(accentFor(42)).toBe('gold');
+  it('falls back to green for unknown accent ids and preserves hex colors', () => {
+    expect(accentFor('neon')).toBe('green');
+    expect(accentFor('')).toBe('green');
+    expect(accentFor(42)).toBe('green');
     expect(accentFor('#abc')).toBe('#abc');
     expect(accentFor('#ABCDEF')).toBe('#ABCDEF');
   });

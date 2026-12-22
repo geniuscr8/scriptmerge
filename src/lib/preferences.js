@@ -9,11 +9,11 @@ export const STORAGE_KEY = 'sm-preferences-v1';
 export const LEGACY_THEME_KEY = 'sm-theme';
 export const LEGACY_STORE_KEY = 'scriptmerge_preferences';
 
-export const DEFAULT_ACCENT = 'gold';
+export const DEFAULT_ACCENT = 'green';
 
-// Brand palette: yellow gold primary, deep blue secondary.
+// Brand palette: deep rich green primary, electric deep blue secondary.
 export const ACCENT_PRESETS = [
-  { id: 'gold', label: 'Yellow gold' },
+  { id: 'green', label: 'Green' },
   { id: 'deepblue', label: 'Deep blue' },
   { id: 'bronze', label: 'Antique bronze' },
   { id: 'royal', label: 'Royal blue' },
@@ -24,11 +24,12 @@ export const ACCENT_PRESETS = [
 const ACCENT_IDS = new Set(ACCENT_PRESETS.map((preset) => preset.id));
 const HEX_ACCENT = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
-// v1 preset ids that no longer exist in the palette.
+// Retired accent ids that map onto the current brand palette.
 const LEGACY_ACCENTS = {
-  indigo: 'gold',
+  gold: 'green',
+  indigo: 'green',
   violet: 'deepblue',
-  amber: 'gold',
+  amber: 'green',
   cyan: 'royal',
 };
 

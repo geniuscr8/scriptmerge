@@ -45,7 +45,7 @@ describe('theme-init first paint script', () => {
     const { root, props, meta } = runBoot({ dark: true });
     expect(root.dataset).toMatchObject({
       theme: 'dark',
-      accent: 'gold',
+      accent: 'green',
       density: 'comfortable',
       radius: 'default',
       motion: 'full',
@@ -112,8 +112,17 @@ describe('theme-init first paint script', () => {
         }),
       },
     });
-    expect(root.dataset.accent).toBe('gold');
+    expect(root.dataset.accent).toBe('green');
     expect(root.dataset.theme).toBe('dark');
+
+    const retiredBrand = runBoot({
+      stored: {
+        'sm-preferences-v1': JSON.stringify({
+          appearance: { accent: 'gold' },
+        }),
+      },
+    });
+    expect(retiredBrand.root.dataset.accent).toBe('green');
   });
 
   it('sanitizes malformed stored values instead of throwing', () => {
@@ -134,7 +143,7 @@ describe('theme-init first paint script', () => {
     });
     expect(root.dataset).toMatchObject({
       theme: 'dark',
-      accent: 'gold',
+      accent: 'green',
       density: 'comfortable',
       radius: 'default',
       motion: 'full',
@@ -148,7 +157,7 @@ describe('theme-init first paint script', () => {
       stored: { 'sm-preferences-v1': '{not json' },
     });
     expect(root.dataset.theme).toBe('dark');
-    expect(root.dataset.accent).toBe('gold');
+    expect(root.dataset.accent).toBe('green');
     expect(props.get('--font-scale')).toBe('1');
   });
 });

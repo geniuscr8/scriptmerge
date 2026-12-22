@@ -7,7 +7,7 @@
 validate the syntax and export JS or ZIP — all on your device.**
 
 ScriptMerge is a local-first developer workbench with a futuristic charcoal
-deep black interface, bright yellow gold primary accent and electric deep blue
+deep black interface, deep rich green primary accent and electric deep blue
 secondary. It ships as a web app, a Windows portable exe and an Android APK.
 
 ![ScriptMerge script workbench in the charcoal deep black theme](docs/screenshots/workbench-dark.png)
@@ -25,7 +25,7 @@ settings export/import.
 ### Cool platinum light mode
 
 Every surface re-themes cleanly to light mode while keeping the same layout,
-contrast targets and yellow gold / deep blue brand accents.
+contrast targets and green / deep blue brand accents.
 
 ![ScriptMerge script workbench in cool platinum light mode](docs/screenshots/workbench-light.png)
 
@@ -65,8 +65,8 @@ contrast targets and yellow gold / deep blue brand accents.
 
 - Futuristic modern theme: **charcoal deep black (default)**, cool platinum
   light mode, or follow the system theme.
-- Yellow gold, deep blue, bronze, royal blue, emerald and rose accent presets,
-  plus any custom hex color.
+- Green, deep blue, bronze, royal blue, emerald and rose accent presets, plus
+  any custom hex color.
 - Comfortable/compact density, sharp/default/round corners, 90–115% text
   scale, full/reduced/off motion and normal/high contrast.
 - Editor preferences (font size, tab width, line numbers, word wrap), merge

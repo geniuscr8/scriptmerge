@@ -4,7 +4,7 @@
 (function () {
   var DEFAULTS = {
     theme: 'dark',
-    accent: 'gold',
+    accent: 'green',
     density: 'comfortable',
     radius: 'default',
     motion: 'full',
@@ -17,19 +17,20 @@
   var MOTIONS = { full: 1, reduced: 1, off: 1 };
   var CONTRASTS = { normal: 1, high: 1 };
   var NAMED_ACCENTS = {
-    gold: 1,
+    green: 1,
     deepblue: 1,
     bronze: 1,
     royal: 1,
     emerald: 1,
     rose: 1,
   };
-  // v1 preset ids that no longer exist in the palette (keep in sync with
+  // Retired accent ids mapped onto the current palette (keep in sync with
   // src/lib/preferences.js).
   var LEGACY_ACCENTS = {
-    indigo: 'gold',
+    gold: 'green',
+    indigo: 'green',
     violet: 'deepblue',
-    amber: 'gold',
+    amber: 'green',
     cyan: 'royal',
   };
   var HEX_ACCENT = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;

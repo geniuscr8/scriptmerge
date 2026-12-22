@@ -14,7 +14,7 @@ function makeRoot() {
 
 const appearance = (overrides = {}) => ({
   theme: 'dark',
-  accent: 'gold',
+  accent: 'green',
   density: 'comfortable',
   radius: 'default',
   motion: 'full',
@@ -55,7 +55,7 @@ describe('applyAppearance', () => {
 
     expect(root.dataset).toMatchObject({
       theme: 'dark',
-      accent: 'gold',
+      accent: 'green',
       density: 'compact',
       radius: 'round',
       motion: 'off',
@@ -94,7 +94,7 @@ describe('applyAppearance', () => {
   it('falls back to the brand accent for unknown accent ids', async () => {
     const { applyAppearance } = await import('./theme');
     applyAppearance({ appearance: appearance({ accent: 'neon' }) });
-    expect(root.dataset.accent).toBe('gold');
+    expect(root.dataset.accent).toBe('green');
   });
 
   it('is a no-op without a document', async () => {
