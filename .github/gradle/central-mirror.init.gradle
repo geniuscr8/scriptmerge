@@ -1,0 +1,20 @@
+// Redirect Maven Central requests to Google's official Maven Central mirror.
+// GitHub-hosted runners can receive HTTP 429 from repo.maven.apache.org.
+def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+def redirectCentral = { repositories ->
+    repositories.all { repo ->
+        if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository &&
+                repo.url != null &&
+                repo.url.host == 'repo.maven.apache.org') {
+            repo.url = new URI(mirrorUrl)
+        }
+    }
+}
+
+gradle.projectsLoaded {
+    gradle.rootProject.allprojects { project ->
+        redirectCentral(project.buildscript.repositories)
+        redirectCentral(project.repositories)
+    }
+}

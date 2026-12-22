@@ -146,7 +146,8 @@ jobs:
           APP_VERSION_CODE: ${{ needs.version.outputs.code }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease --no-daemon
+          ./gradlew assembleRelease bundleRelease --no-daemon \
+            --init-script ../.github/gradle/central-mirror.init.gradle
 
       - uses: actions/upload-artifact@v7
         with:
