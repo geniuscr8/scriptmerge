@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Code, Gear, Github, Moon, Sparkles, Sun, Trash } from 'meteor-icons';
+import { BookOpen, Code, Gear, Github, Moon, Sparkles, Sun, Trash } from 'meteor-icons';
 import Icon from './components/Icon';
+import DocsPanel from './components/DocsPanel';
 import FileUpload from './components/FileUpload';
+import Onboarding from './components/Onboarding';
 import ScriptList from './components/ScriptList';
 import ScriptMerge from './components/ScriptMerge';
 import SettingsPanel from './components/SettingsPanel';
@@ -36,6 +38,7 @@ export default function App() {
   const mergeSettings = useAppStore((s) => s.preferences.merge);
   const org = useAppStore((s) => s.preferences.org);
   const openSettings = useAppStore((s) => s.openSettings);
+  const openDocs = useAppStore((s) => s.openDocs);
   const updateAppearance = useAppStore((s) => s.updateAppearance);
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia('(prefers-color-scheme: dark)').matches,
@@ -178,6 +181,15 @@ export default function App() {
             <button
               type="button"
               className="btn btn-ghost btn-icon"
+              onClick={openDocs}
+              aria-label="Open documentation"
+              title="Documentation"
+            >
+              <Icon glyph={BookOpen} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon"
               onClick={openSettings}
               aria-label="Open settings"
               title="Settings"
@@ -300,11 +312,16 @@ export default function App() {
                 <span className="credit-badge-name">codegod</span>
               </span>
             </span>
+            <button type="button" className="footer-link" onClick={openDocs}>
+              Documentation
+            </button>
           </div>
         </div>
       </footer>
 
       <SettingsPanel />
+      <DocsPanel />
+      <Onboarding />
     </div>
   );
 }

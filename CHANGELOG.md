@@ -15,6 +15,12 @@ All notable changes to this project are documented here. The format follows
   clipboard copying (`clipboard.js`), bundle ZIP export (`bundleExport.js`),
   ids (`id.js`) and filename slugs (`slugify`), shared by the app, merge
   pipeline and UI components.
+- In-app documentation handbook opened from the header book icon or footer
+  Documentation link, covering quick start, sources, merge rules, validation
+  and export, settings, privacy and FAQ, with a Replay welcome tour action.
+- Three-screen first-run welcome tour (tool introduction, features, how to
+  use) persisted locally so it only appears once; replayable from the
+  handbook, and reset by Clear local data in Settings → Privacy.
 
 ### Fixed
 

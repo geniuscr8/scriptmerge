@@ -10,6 +10,11 @@ import {
   loadPresets,
   savePresets,
 } from '../lib/presets';
+import {
+  completeOnboarding,
+  hasCompletedOnboarding,
+  resetOnboarding,
+} from '../lib/onboarding';
 import { applyAppearance, initAppearance } from '../lib/theme';
 
 const initialPreferences = loadPreferences();
@@ -25,6 +30,8 @@ export const useAppStore = create((set, get) => ({
   preferences: initialPreferences,
   presets: loadPresets(),
   isSettingsOpen: false,
+  isDocsOpen: false,
+  isOnboardingOpen: !hasCompletedOnboarding(),
 
   updateAppearance: (patch) => set(patchSection('appearance')(patch)),
   updateEditor: (patch) => set(patchSection('editor')(patch)),
@@ -37,6 +44,22 @@ export const useAppStore = create((set, get) => ({
 
   openSettings: () => set({ isSettingsOpen: true }),
   closeSettings: () => set({ isSettingsOpen: false }),
+
+  openDocs: () => set({ isDocsOpen: true }),
+  closeDocs: () => set({ isDocsOpen: false }),
+
+  finishOnboarding: () => {
+    completeOnboarding();
+    set({ isOnboardingOpen: false });
+  },
+  openGuideFromTour: () => {
+    completeOnboarding();
+    set({ isOnboardingOpen: false, isDocsOpen: true });
+  },
+  replayOnboarding: () => {
+    resetOnboarding();
+    set({ isDocsOpen: false, isSettingsOpen: false, isOnboardingOpen: true });
+  },
 
   savePreset: (name) => {
     const preset = createPreset(name, get().preferences);

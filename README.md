@@ -14,6 +14,24 @@ secondary. It ships as a web app, a Windows portable exe and an Android APK.
 
 ## App screens
 
+### First-run welcome tour
+
+On first launch, a three-screen tour introduces ScriptMerge, highlights the
+main features and shows how to go from upload to export. Finishing or skipping
+it stores a local marker so it never interrupts later visits; it can be
+replayed anytime from the in-app documentation or by clearing local data.
+
+![ScriptMerge first-run welcome tour introduction screen](docs/screenshots/onboarding-dark.png)
+
+### In-app documentation
+
+The built-in handbook opens from the book icon in the header or the
+Documentation link in the footer. It covers quick start, sources and
+extraction, merge rules, validation and export, settings, privacy and FAQ,
+with a Replay welcome tour action.
+
+![ScriptMerge in-app documentation handbook showing the Quick start section](docs/screenshots/docs-dark.png)
+
 ### Appearance settings & presets
 
 The settings drawer covers appearance, editor behavior, merge defaults,
@@ -73,6 +91,13 @@ contrast targets and green / deep blue brand accents.
   defaults and organization name/license/logo branding.
 - Versioned preference schema with migrations, validation and shareable
   presets.
+
+### Guidance & onboarding
+
+- Three-screen first-run welcome tour: tool introduction, feature highlights
+  and a three-step how-to, persisted after completion or skip.
+- In-app documentation handbook with topical navigation, header placeholders
+  reference table, FAQ and a Replay welcome tour action.
 
 ### Private & secure by design
 
@@ -168,9 +193,11 @@ docs/screenshots/ App screenshots used in this README
 electron/         Electron main process (secure app:// shell)
 android/          Capacitor Android project (Gradle)
 src/
-  components/     UI components (upload, scripts, merge output, settings)
+  components/     UI components (upload, scripts, merge output, settings,
+                  documentation handbook, first-run tour)
   lib/            Pure reusable logic: merge, zip, preferences, presets,
-                  validation, export, clipboard, formatting, ids, samples
+                  validation, export, clipboard, formatting, ids, samples,
+                  documentation content, onboarding state
   store/          Zustand app store with preference persistence
 public/           Static assets and first-paint theme boot script
 scripts/          Android shared-storage preload shim

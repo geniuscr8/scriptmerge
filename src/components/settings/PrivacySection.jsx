@@ -1,5 +1,6 @@
 import React from 'react';
 import { STORAGE_KEY, LEGACY_STORE_KEY, LEGACY_THEME_KEY } from '../../lib/preferences';
+import { ONBOARDING_KEY } from '../../lib/onboarding';
 import { PRESETS_KEY } from '../../lib/presets';
 
 function clearLocalData() {
@@ -7,9 +8,13 @@ function clearLocalData() {
     return;
   }
   try {
-    [STORAGE_KEY, PRESETS_KEY, LEGACY_THEME_KEY, LEGACY_STORE_KEY].forEach(
-      (key) => window.localStorage.removeItem(key),
-    );
+    [
+      STORAGE_KEY,
+      PRESETS_KEY,
+      ONBOARDING_KEY,
+      LEGACY_THEME_KEY,
+      LEGACY_STORE_KEY,
+    ].forEach((key) => window.localStorage.removeItem(key));
   } catch {
     /* storage unavailable */
   }
