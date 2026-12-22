@@ -141,7 +141,7 @@ contrast targets and green / deep blue brand accents.
 
 ## Getting started
 
-Requirements: Node.js >= 22.12 and npm 10+.
+Requirements: Node.js >= 24 and npm 10+.
 
 ```bash
 git clone https://github.com/geniuscr8/scriptmerge.git
