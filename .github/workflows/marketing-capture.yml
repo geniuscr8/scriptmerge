@@ -1,0 +1,37 @@
+name: Marketing capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: "Personas to capture (empty = config default)"
+        type: string
+        default: "guest"
+      mobile:
+        description: "Capture mobile screenshots (390x844)"
+        type: boolean
+        default: true
+      video:
+        description: "Record WebM walkthrough videos"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketing-capture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    uses: geniuscr8/capture-template/.github/workflows/capture.yml@main
+    with:
+      capture-dir: marketing-capture
+      sets: ${{ inputs.sets }}
+      mobile: ${{ inputs.mobile }}
+      video: ${{ inputs.video }}
+      node-version: "24"
+      setup-command: npm ci --ignore-scripts --no-audit --no-fund
+      artifact-name: marketing-captures
+    secrets: inherit

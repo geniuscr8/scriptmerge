@@ -1,0 +1,13 @@
+{
+  "name": "marketing-capture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Config-driven Playwright marketing capture: full-page screenshots (desktop + mobile) and walkthrough videos per persona (guest / signed-in users), with a browsable gallery and manifest.",
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

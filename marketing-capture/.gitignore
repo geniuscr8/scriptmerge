@@ -1,0 +1,4 @@
+node_modules/
+# Generated screenshots/videos/gallery — delete this line if you want
+# captures tracked in git (they can be tens of MB).
+output/
